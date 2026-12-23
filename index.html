@@ -165,7 +165,8 @@
   .nav-links a:hover{ color:var(--encre); background:rgba(220,231,222,.7); }
   .nav-cta{ display:flex; align-items:center; gap:.6rem; }
   .nav-tel{ font-weight:650; color:var(--sauge-deep); text-decoration:none; font-size:.94rem; white-space:nowrap; }
-  .nav-tel:hover{ text-decoration:underline; }
+  .btn-static{ cursor:default; }
+  .btn-ghost.btn-static:hover{ transform:none; border-color:var(--hair-2); background:transparent; }
   .burger{ display:none; background:none; border:1.5px solid var(--hair-2); border-radius:12px; padding:.5rem; cursor:pointer; color:var(--encre); }
   .burger svg{ width:22px; height:22px; }
 
@@ -473,7 +474,7 @@
       </ul>
 
       <div class="nav-cta">
-        <a class="nav-tel" href="tel:+41215104218">021 510 42 18</a>
+        <span class="nav-tel">021 510 42 18</span>
         <a class="btn btn-primary" href="#rendez-vous">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.2 2.2 4.5-4.8"/></svg>
           Prendre rendez-vous
@@ -878,10 +879,10 @@
           </ul>
           <div style="display:flex;flex-wrap:wrap;gap:.7rem;">
             <a class="btn btn-primary" href="#contact">Réserver en ligne</a>
-            <a class="btn btn-ghost" href="tel:+41215104218">
+            <span class="btn btn-ghost btn-static">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h3l2 6-2.5 1.5a12 12 0 0 0 5 5L16 13l6 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
               021 510 42 18
-            </a>
+            </span>
           </div>
         </div>
       </div>
@@ -901,19 +902,19 @@
         <div class="contact-info">
           <div class="ci">
             <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 1 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <div><b>Adresse</b><span>Avenue des Tilleuls 14<br>1005 Lausanne (VD)</span></div>
+            <div><b>Adresse</b><span>Chemin des Saules-Bleus 14<br>1007 Lausanne (VD)</span></div>
           </div>
           <div class="ci">
             <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h3l2 6-2.5 1.5a12 12 0 0 0 5 5L16 13l6 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg></span>
-            <div><b>Téléphone</b><a href="tel:+41215104218">+41 21 510 42 18</a></div>
+            <div><b>Téléphone</b><span>+41 21 510 42 18</span></div>
           </div>
           <div class="ci">
             <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 6l8 6 8-6"/></svg></span>
-            <div><b>E-mail</b><a href="mailto:contact@cabinet-equilibre-lausanne.ch">contact@cabinet-equilibre-lausanne.ch</a></div>
+            <div><b>E-mail</b><a href="mailto:contact@cabinet-equilibre.example">contact@cabinet-equilibre.example</a></div>
           </div>
           <div class="ci">
             <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 6l1.5 12a2 2 0 0 0 2 1.8h9a2 2 0 0 0 2-1.8L20 6"/><path d="M9 3h6"/></svg></span>
-            <div><b>Accès</b><span>Bus 6 et 8, arrêt « Parc de Milan »<br>Places PMR à proximité</span></div>
+            <div><b>Accès</b><span>Bus 1, arrêt « Dapples » ; bus 6, arrêt « Fontenay »<br>Places PMR à proximité</span></div>
           </div>
 
           <div class="privacy-note" role="note">
@@ -995,9 +996,9 @@
 
       <dl class="legal-grid">
         <div><dt>Raison sociale</dt><dd>Cabinet Équilibre Sàrl<br>(société fictive)</dd></div>
-        <div><dt>Siège</dt><dd>Avenue des Tilleuls 14<br>1005 Lausanne (VD), Suisse</dd></div>
+        <div><dt>Siège</dt><dd>Chemin des Saules-Bleus 14<br>1007 Lausanne (VD), Suisse</dd></div>
         <div><dt>N° IDE</dt><dd>CHE-000.000.000<br>(fictif)</dd></div>
-        <div><dt>Contact</dt><dd>+41 21 510 42 18<br>contact@cabinet-equilibre-lausanne.ch</dd></div>
+        <div><dt>Contact</dt><dd>+41 21 510 42 18<br>contact@cabinet-equilibre.example</dd></div>
         <div><dt>Responsable</dt><dd>La direction du cabinet<br>(personne fictive)</dd></div>
         <div><dt>Hébergement</dt><dd>Hébergeur générique<br>Centre de données en Suisse</dd></div>
         <div><dt>Données de santé</dt><dd>Données sensibles traitées conformément à la nLPD et au secret professionnel. Aucune donnée réelle n’est collectée sur cette page de démonstration.</dd></div>
