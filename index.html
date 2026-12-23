@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Cabinet Équilibre — physiothérapie et thérapie manuelle à Lausanne. Démonstration réalisée par Wahl BI Consulting.">
-<link rel="icon" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'><text%20y='.9em'%20font-size='90'>🌿</text></svg>">
-<title>Cabinet Équilibre — Physiothérapie & thérapie manuelle · Lausanne</title>
+<meta name="description" content="Cabinet Équilibre, physiothérapie et thérapie manuelle à Lausanne. Démonstration fictive réalisée par Wahl BI Consulting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Ccircle%20cx='24'%20cy='24'%20r='22'%20fill='%23EBF1EC'%20stroke='%238CB29E'%20stroke-width='2'/%3E%3Cpath%20d='M24%2010c6%205%206%2013%200%2018c-6-5-6-13%200-18z'%20fill='%23557C68'/%3E%3Cpath%20d='M9%2032q5-6%2010%200t10%200t10%200'%20stroke='%233C5C4B'%20stroke-width='2.4'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Cabinet Équilibre · Physiothérapie à Lausanne (démo)</title>
 <link rel="canonical" href="https://physio.wahl-bi-consulting.ch/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:url" content="https://physio.wahl-bi-consulting.ch/">
+<meta property="og:title" content="Cabinet Équilibre · Physiothérapie à Lausanne (démo)">
+<meta property="og:description" content="Cabinet Équilibre, physiothérapie et thérapie manuelle à Lausanne. Démonstration fictive réalisée par Wahl BI Consulting.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cabinet Équilibre · Physiothérapie à Lausanne (démo)">
+<meta name="twitter:description" content="Cabinet Équilibre, physiothérapie et thérapie manuelle à Lausanne. Démonstration fictive réalisée par Wahl BI Consulting.">
 
 <!--
      CABINET ÉQUILIBRE — site vitrine de démonstration
@@ -320,7 +328,7 @@
   }
   .quote .who b{ display:block; font-size:.94rem; }
   .quote .who span{ font-size:.8rem; color:var(--encre-soft); }
-  .quote .stars{ color:var(--terre); letter-spacing:2px; font-size:.9rem; }
+  .quote .stars{ color:#8A6634; letter-spacing:2px; font-size:.9rem; }
   .temoin-note{ margin-top:1.3rem; font-size:.82rem; color:var(--encre-soft); font-style:italic; }
 
   /* ============ Horaires + RDV ============ */
@@ -336,7 +344,7 @@
   .hours th{ font-weight:600; color:var(--encre); }
   .hours td{ color:var(--encre-soft); text-align:right; font-variant-numeric:tabular-nums; }
   .hours tr:last-child th, .hours tr:last-child td{ border-bottom:0; }
-  .hours .closed{ color:var(--terre); font-weight:600; }
+  .hours .closed{ color:#8A6634; font-weight:600; }
   .rdv-inner{ background:linear-gradient(160deg, var(--sauge-deep), #2F4B3C); color:#EDF2ED; border:0; }
   .rdv-inner h3{ color:#fff; }
   .rdv-inner h3 svg{ color:var(--sauge-clair); }
@@ -345,6 +353,7 @@
   .rdv-inner .btn-primary:hover{ background:#F3F6F2; }
   .rdv-inner .btn-ghost{ color:#fff; border-color:rgba(255,255,255,.4); }
   .rdv-inner .btn-ghost:hover{ border-color:#fff; background:rgba(255,255,255,.1); }
+  .rdv-inner a:focus-visible{ outline-color:#fff; }
   .rdv-list{ list-style:none; margin:1.3rem 0; padding:0; display:grid; gap:.75rem; }
   .rdv-list li{ display:flex; gap:.7rem; align-items:flex-start; font-size:.95rem; color:#DCE6DD; }
   .rdv-list svg{ width:19px; height:19px; color:var(--sauge-clair); flex:0 0 auto; margin-top:.15rem; }
@@ -364,17 +373,18 @@
   .field.row{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:0; }
   @media (max-width:520px){ .field.row{ grid-template-columns:1fr; gap:0; } .field.row > *{ margin-bottom:1.1rem; } }
   label{ display:block; font-weight:600; font-size:.88rem; margin-bottom:.4rem; color:var(--encre); }
-  .req{ color:var(--terre); }
+  .req{ color:#8A6634; }
   input, textarea, select{
     width:100%; font-family:var(--sans); font-size:1rem; color:var(--encre);
-    background:var(--blanc); border:1.5px solid var(--hair-2); border-radius:12px;
+    background:var(--blanc); border:1.5px solid #958A73; border-radius:12px;
     padding:.78rem .9rem; transition:border-color .2s, box-shadow .2s;
   }
-  input::placeholder, textarea::placeholder{ color:#9AA298; }
+  input::placeholder, textarea::placeholder{ color:#6B746C; }
   input:focus, textarea:focus, select:focus{ border-color:var(--sauge); box-shadow:0 0 0 3px rgba(140,178,158,.3); outline:none; }
   textarea{ resize:vertical; min-height:120px; }
   .consent{ display:flex; gap:.7rem; align-items:flex-start; font-size:.86rem; color:var(--encre-soft); margin-bottom:1.1rem; }
   .consent input{ width:auto; margin-top:.2rem; flex:0 0 auto; accent-color:var(--sauge-deep); }
+  .consent input:focus-visible{ outline:3px solid var(--sauge-deep); outline-offset:2px; }
   .form-note{ display:block; margin-top:.85rem; font-size:.82rem; color:var(--encre-soft); font-style:italic; text-align:center; }
   .form-msg{ margin-top:1rem; padding:.85rem 1rem; border-radius:12px; background:var(--sauge-wash); border:1px solid var(--sauge-clair); color:var(--sauge-deep); font-size:.9rem; font-weight:550; display:none; }
   .form-msg.show{ display:block; }
@@ -385,7 +395,7 @@
   .legal{ background:var(--sable); }
   .disclaimer{
     display:flex; gap:.85rem; align-items:flex-start;
-    background:var(--lin-2); border:1px solid var(--hair-2); border-left:4px solid var(--terre);
+    background:rgba(231,210,174,.38); border:1px solid var(--hair-2);
     border-radius:14px; padding:1.1rem 1.25rem; margin-bottom:1.8rem; box-shadow:var(--shadow-sm);
   }
   .disclaimer svg{ width:22px; height:22px; color:var(--terre); flex:0 0 auto; margin-top:.15rem; }
@@ -403,6 +413,7 @@
   .credit{ text-align:right; font-size:.9rem; }
   .credit a{ color:var(--sauge-clair); font-weight:650; text-decoration:none; }
   .credit a:hover{ text-decoration:underline; }
+  .credit a:focus-visible{ outline-color:var(--sauge-clair); }
   .credit .dm{ display:block; font-size:.76rem; color:#8E958B; margin-top:.2rem; }
 
   /* ============ Responsive ============ */
@@ -423,6 +434,7 @@
   }
   @media (max-width:520px){
     .hero-cta .btn{ width:100%; }
+    .nav-cta .btn{ display:none; }
   }
 
   /* ============ Réduction de mouvement ============ */
@@ -461,7 +473,7 @@
       </ul>
 
       <div class="nav-cta">
-        <a class="nav-tel" href="tel:+41215104218">021 510 42 18</a>
+        <a class="nav-tel" href="tel:+41215104218">021 510 42 18</a>
         <a class="btn btn-primary" href="#rendez-vous">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.2 2.2 4.5-4.8"/></svg>
           Prendre rendez-vous
@@ -483,7 +495,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="led" aria-hidden="true"></span> Physiothérapie · Thérapie manuelle</p>
           <h1 id="hero-title">Retrouver le mouvement,<br><em>tout en douceur.</em></h1>
-          <p class="lede">Au Cabinet Équilibre, nous accompagnons votre corps vers moins de douleur et plus de liberté — avec une écoute attentive, des gestes précis et le temps qu’il faut. Chaque séance respire à votre rythme.</p>
+          <p class="lede">Au Cabinet Équilibre, nous accompagnons votre corps vers moins de douleur et plus de liberté de mouvement, avec des gestes précis et le temps qu’il faut.</p>
 
           <div class="hero-cta">
             <a class="btn btn-primary" href="#rendez-vous">
@@ -503,7 +515,7 @@
         <!-- Illustration : respiration + silhouette au trait fin -->
         <div class="hero-art">
           <div class="card">
-            <svg viewBox="0 0 460 440" role="img" aria-label="Illustration : cercles de respiration entourant une silhouette assise en posture d’étirement doux">
+            <svg viewBox="0 0 460 440" role="img" aria-label="Illustration : cercles de respiration entourant une silhouette assise en posture d’étirement doux">
               <defs>
                 <radialGradient id="glow" cx="50%" cy="42%" r="60%">
                   <stop offset="0%" stop-color="#C9E0D2"/>
@@ -553,7 +565,7 @@
 
           <div class="hero-badge">
             <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7-.2L12 6.9l-1.8-1.5a5 5 0 0 0-7 7L12 21l8.8-8.6a5 5 0 0 0 0-6.8z"/></svg></span>
-            <span><b>Un soin, une personne</b><span>Prise en charge individuelle, jamais à la chaîne.</span></span>
+            <span><b>Un soin, une personne</b><span>Prise en charge individuelle à chaque séance.</span></span>
           </div>
         </div>
       </div>
@@ -565,8 +577,8 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="idx">01 — Nos soins</span>
-        <h2 id="soins-title">Des mains, une méthode, votre équilibre</h2>
-        <p>Cinq approches complémentaires, choisies et combinées selon votre situation. Toujours dans le calme, toujours avec explication.</p>
+        <h2 id="soins-title">Des mains et une méthode pour votre équilibre</h2>
+        <p>Cinq approches complémentaires, choisies et combinées selon votre situation. Chaque geste est expliqué, dans le calme.</p>
       </div>
 
       <div class="soins-grid">
@@ -587,15 +599,15 @@
         <article class="care">
           <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 38h6v-7h6v-7h6v-7h6"/><path d="M28 13l5-5 5 5"/><path d="M33 8v11"/></svg></div>
           <h3>Rééducation</h3>
-          <p>Après une blessure, une opération ou un accident : un retour au quotidien étape par étape, sans brusquer le corps.</p>
-          <span class="tag">Post-opératoire</span>
+          <p>Après une blessure, une opération ou un accident : un retour au quotidien étape par étape, sans brusquer le corps.</p>
+          <span class="tag">Postopératoire</span>
         </article>
 
         <article class="care">
           <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 25c0-5 3.5-8 8-8s8 3 8 8v2a8 8 0 0 1-16 0z"/><path d="M14 33q5 4 10 0t10 0"/><path d="M14 38q5 4 10 0t10 0"/></svg></div>
           <h3>Massage thérapeutique</h3>
           <p>Un travail en profondeur des muscles et fascias pour apaiser la douleur, améliorer la circulation et le bien-être.</p>
-          <span class="tag">Détente & soin</span>
+          <span class="tag">Détente et soin</span>
         </article>
 
         <article class="care">
@@ -606,8 +618,8 @@
         </article>
 
         <article class="care" style="background:linear-gradient(160deg,#EEF3ED,#E1EAE2);border-color:rgba(140,178,158,.5);display:flex;flex-direction:column;justify-content:center;">
-          <h3 style="margin-bottom:.6rem;">Un doute sur le soin adapté ?</h3>
-          <p>Nous en parlons ensemble lors d’un premier échange, sans engagement. Le bon soin, c’est d’abord la bonne écoute.</p>
+          <h3 style="margin-bottom:.6rem;">Un doute sur le soin adapté ?</h3>
+          <p>Nous en parlons ensemble lors d’un premier échange, sans engagement.</p>
           <a class="btn btn-ghost" href="#contact" style="align-self:flex-start;">Nous écrire</a>
         </article>
       </div>
@@ -620,7 +632,7 @@
       <div class="approche-grid">
         <!-- illustration du cabinet : lumière, plante, table de soin (SVG) -->
         <div class="room-card">
-          <svg viewBox="0 0 420 380" role="img" aria-label="Illustration au trait d’un cabinet lumineux : fenêtre baignée de lumière, plante et table de soin">
+          <svg viewBox="0 0 420 380" role="img" aria-label="Illustration au trait d’un cabinet lumineux : fenêtre baignée de lumière, plante et table de soin">
             <rect x="18" y="18" width="384" height="344" rx="20" fill="#FBF9F3" stroke="#DED3BF"/>
             <!-- fenêtre -->
             <rect x="52" y="52" width="150" height="150" rx="8" fill="#EBF1EC" stroke="#8CB29E" stroke-width="1.6"/>
@@ -644,18 +656,18 @@
         </div>
 
         <div>
-          <span class="idx">02 — L’approche & le cabinet</span>
+          <span class="idx">02 — L’approche et le cabinet</span>
           <h2 id="approche-title" style="font-size:clamp(1.85rem,3.6vw,2.9rem);margin-bottom:.9rem;">Le soin prend le temps qu’il mérite</h2>
-          <p style="color:var(--encre-soft);font-size:1.05rem;margin:0;">Notre cabinet a été pensé comme une parenthèse : lumière naturelle, espace, silence. Ici, on ne court pas. On écoute d’abord, on explique chaque geste, et on avance à votre rythme — le vôtre, pas celui d’un protocole.</p>
+          <p style="color:var(--encre-soft);font-size:1.05rem;margin:0;">Notre cabinet a été pensé comme une parenthèse, au calme et à la lumière naturelle. On écoute d’abord, on explique chaque geste et on avance à votre rythme.</p>
 
           <ul class="values">
             <li>
               <span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 1 1 14 0c0 5.8-7 11-7 11z"/><path d="M9 10l2 2 4-4"/></svg></span>
-              <div><b>Une écoute avant tout</b><span>Un bilan complet à la première séance : votre histoire, vos douleurs, vos objectifs.</span></div>
+              <div><b>Une écoute avant tout</b><span>Un bilan complet à la première séance : votre histoire, vos douleurs, vos objectifs.</span></div>
             </li>
             <li>
               <span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-              <div><b>Des séances individuelles</b><span>45 minutes rien que pour vous, jamais deux patients en même temps.</span></div>
+              <div><b>Des séances individuelles</b><span>45 minutes rien que pour vous, jamais deux patients en même temps.</span></div>
             </li>
             <li>
               <span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M4 12a8 8 0 0 0 16 0"/><path d="M12 4v16"/></svg></span>
@@ -680,7 +692,7 @@
         <div class="step">
           <div class="n">1</div>
           <span class="line" aria-hidden="true"></span>
-          <h3>Accueil & bilan</h3>
+          <h3>Accueil et bilan</h3>
           <p>On prend le temps de comprendre votre douleur, votre quotidien et vos attentes. Aucun geste sans explication.</p>
         </div>
         <div class="step">
@@ -697,7 +709,7 @@
         </div>
         <div class="step">
           <div class="n">4</div>
-          <h3>Conseils & suite</h3>
+          <h3>Conseils et suite</h3>
           <p>Exercices à emporter, conseils de prévention et planification des prochaines séances si besoin.</p>
         </div>
       </div>
@@ -710,7 +722,7 @@
       <div class="sec-head">
         <span class="idx">04 — Le mouvement en images</span>
         <h2 id="vitrine-title">Le corps, au fil du geste</h2>
-        <p>Étirement, respiration, mobilité articulaire : le vocabulaire quotidien du cabinet, dessiné au trait.</p>
+        <p>Étirement, respiration, mobilité articulaire : le vocabulaire quotidien du cabinet, dessiné au trait.</p>
       </div>
 
       <div class="board">
@@ -797,17 +809,17 @@
       <div class="quotes">
         <figure class="quote">
           <span class="mk" aria-hidden="true">“</span>
-          <div class="stars" aria-label="Cinq étoiles sur cinq">★★★★★</div>
+          <div class="stars" role="img" aria-label="Cinq étoiles sur cinq">★★★★★</div>
           <blockquote><p>Après mon opération du genou, je redoutais la rééducation. Ici, tout est expliqué, progressif, jamais brusque. J’ai retrouvé la marche bien plus vite que prévu.</p></blockquote>
           <figcaption class="who">
             <span class="av" style="background:linear-gradient(135deg,#557C68,#3C5C4B);">C</span>
-            <span><b>Claire M.</b><span>Rééducation post-opératoire</span></span>
+            <span><b>Claire M.</b><span>Rééducation postopératoire</span></span>
           </figcaption>
         </figure>
 
         <figure class="quote">
           <span class="mk" aria-hidden="true">“</span>
-          <div class="stars" aria-label="Cinq étoiles sur cinq">★★★★★</div>
+          <div class="stars" role="img" aria-label="Cinq étoiles sur cinq">★★★★★</div>
           <blockquote><p>Des années de douleurs au dos liées au bureau. La thérapie manuelle et les conseils de posture ont vraiment changé mon quotidien. On se sent écouté et pris au sérieux.</p></blockquote>
           <figcaption class="who">
             <span class="av" style="background:linear-gradient(135deg,#B98E5A,#8A6634);">M</span>
@@ -817,11 +829,11 @@
 
         <figure class="quote">
           <span class="mk" aria-hidden="true">“</span>
-          <div class="stars" aria-label="Cinq étoiles sur cinq">★★★★★</div>
-          <blockquote><p>Un cabinet lumineux et apaisant, à mille lieues de l’ambiance clinique. Les séances individuelles font toute la différence : on ne se sent jamais pressé.</p></blockquote>
+          <div class="stars" role="img" aria-label="Cinq étoiles sur cinq">★★★★★</div>
+          <blockquote><p>Un cabinet lumineux et apaisant, à mille lieues de l’ambiance clinique. Les séances individuelles font toute la différence : on ne se sent jamais pressé.</p></blockquote>
           <figcaption class="who">
             <span class="av" style="background:linear-gradient(135deg,#8CB29E,#557C68);">S</span>
-            <span><b>Sophie L.</b><span>Suivi & prévention</span></span>
+            <span><b>Sophie L.</b><span>Suivi et prévention</span></span>
           </figcaption>
         </figure>
       </div>
@@ -834,7 +846,7 @@
   <section id="horaires" aria-labelledby="horaires-title">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">06 — Horaires & rendez-vous</span>
+        <span class="idx">06 — Horaires et rendez-vous</span>
         <h2 id="horaires-title">Trouver le bon moment, simplement</h2>
       </div>
 
@@ -844,31 +856,31 @@
           <table class="hours">
             <caption class="sr-only" style="position:absolute;left:-9999px;">Horaires d’ouverture du cabinet</caption>
             <tbody>
-              <tr><th scope="row">Lundi</th><td>08 h 00 – 19 h 00</td></tr>
-              <tr><th scope="row">Mardi</th><td>08 h 00 – 19 h 00</td></tr>
-              <tr><th scope="row">Mercredi</th><td>08 h 00 – 19 h 00</td></tr>
-              <tr><th scope="row">Jeudi</th><td>08 h 00 – 20 h 00</td></tr>
-              <tr><th scope="row">Vendredi</th><td>08 h 00 – 18 h 00</td></tr>
-              <tr><th scope="row">Samedi</th><td>09 h 00 – 13 h 00</td></tr>
+              <tr><th scope="row">Lundi</th><td>08 h 00 – 19 h 00</td></tr>
+              <tr><th scope="row">Mardi</th><td>08 h 00 – 19 h 00</td></tr>
+              <tr><th scope="row">Mercredi</th><td>08 h 00 – 19 h 00</td></tr>
+              <tr><th scope="row">Jeudi</th><td>08 h 00 – 20 h 00</td></tr>
+              <tr><th scope="row">Vendredi</th><td>08 h 00 – 18 h 00</td></tr>
+              <tr><th scope="row">Samedi</th><td>09 h 00 – 13 h 00</td></tr>
               <tr><th scope="row">Dimanche</th><td class="closed">Fermé</td></tr>
             </tbody>
           </table>
-          <p style="margin:1.2rem 0 0;font-size:.86rem;color:var(--encre-soft);">Urgence en dehors des heures ? Laissez-nous un message, nous rappelons dans la demi-journée ouvrée.</p>
+          <p style="margin:1.2rem 0 0;font-size:.86rem;color:var(--encre-soft);">Urgence en dehors des heures ? Laissez-nous un message, nous rappelons dans la demi-journée ouvrée.</p>
         </div>
 
         <div class="panel rdv-inner">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.2 2.2 4.5-4.8"/></svg> Prendre rendez-vous</h3>
-          <p>Nouveau patient ou suivi : réservez le créneau qui vous convient. Pensez à votre ordonnance si votre médecin vous en a remis une.</p>
+          <p>Nouveau patient ou suivi : réservez le créneau qui vous convient. Pensez à votre ordonnance si votre médecin vous en a remis une.</p>
           <ul class="rdv-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Première séance : bilan complet de 60 minutes</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Séances de suivi de 45 minutes</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Première séance : bilan complet de 60 minutes</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Séances de suivi de 45 minutes</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Prise en charge par l’assurance de base sur ordonnance</li>
           </ul>
           <div style="display:flex;flex-wrap:wrap;gap:.7rem;">
             <a class="btn btn-primary" href="#contact">Réserver en ligne</a>
             <a class="btn btn-ghost" href="tel:+41215104218">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h3l2 6-2.5 1.5a12 12 0 0 0 5 5L16 13l6 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
-              021 510 42 18
+              021 510 42 18
             </a>
           </div>
         </div>
@@ -882,7 +894,7 @@
       <div class="sec-head">
         <span class="idx">07 — Nous contacter</span>
         <h2 id="contact-title">Écrivons le premier chapitre de votre soin</h2>
-        <p>Une question, une douleur, une envie d’en parler ? Laissez-nous un message, nous vous répondons avec attention.</p>
+        <p>Une question, une douleur, une envie d’en parler ? Laissez-nous un message, nous vous répondons avec attention.</p>
       </div>
 
       <div class="contact-grid">
@@ -893,7 +905,7 @@
           </div>
           <div class="ci">
             <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h3l2 6-2.5 1.5a12 12 0 0 0 5 5L16 13l6 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg></span>
-            <div><b>Téléphone</b><a href="tel:+41215104218">+41 21 510 42 18</a></div>
+            <div><b>Téléphone</b><a href="tel:+41215104218">+41 21 510 42 18</a></div>
           </div>
           <div class="ci">
             <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 6l8 6 8-6"/></svg></span>
@@ -901,7 +913,7 @@
           </div>
           <div class="ci">
             <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 6l1.5 12a2 2 0 0 0 2 1.8h9a2 2 0 0 0 2-1.8L20 6"/><path d="M9 3h6"/></svg></span>
-            <div><b>Accès</b><span>Bus 6 & 8, arrêt « Parc de Milan »<br>Places PMR à proximité</span></div>
+            <div><b>Accès</b><span>Bus 6 et 8, arrêt « Parc de Milan »<br>Places PMR à proximité</span></div>
           </div>
 
           <div class="privacy-note" role="note">
@@ -939,7 +951,7 @@
               <option value="">Sélectionnez…</option>
               <option>Première consultation</option>
               <option>Séance de suivi</option>
-              <option>Rééducation post-opératoire</option>
+              <option>Rééducation postopératoire</option>
               <option>Thérapie manuelle</option>
               <option>Massage thérapeutique</option>
               <option>Autre / renseignement</option>
@@ -961,7 +973,7 @@
             Envoyer ma demande
           </button>
 
-          <span class="form-note" id="form-note">Formulaire de démonstration — aucune donnée n’est réellement envoyée ni enregistrée.</span>
+          <span class="form-note" id="form-note">Formulaire de démonstration : aucune donnée n’est réellement envoyée ni enregistrée.</span>
           <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -978,18 +990,18 @@
 
       <div class="disclaimer" role="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l9 16H3z"/><line x1="12" y1="9" x2="12" y2="14"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></svg>
-        <p><strong>Site de démonstration fictif réalisé par Wahl BI Consulting</strong> — ne correspond à aucune entreprise réelle. Raison sociale, adresses, coordonnées, horaires et témoignages sont illustratifs et n’ont aucune valeur contractuelle. Aucune prestation de santé n’est réellement proposée sur cette page.</p>
+        <p><strong>Site de démonstration fictif réalisé par Wahl BI Consulting.</strong> Il ne correspond à aucune entreprise réelle. Raison sociale, adresses, coordonnées, horaires et témoignages sont illustratifs et n’ont aucune valeur contractuelle. Aucune prestation de santé n’est réellement proposée sur cette page.</p>
       </div>
 
       <dl class="legal-grid">
         <div><dt>Raison sociale</dt><dd>Cabinet Équilibre Sàrl<br>(société fictive)</dd></div>
         <div><dt>Siège</dt><dd>Avenue des Tilleuls 14<br>1005 Lausanne (VD), Suisse</dd></div>
         <div><dt>N° IDE</dt><dd>CHE-000.000.000<br>(fictif)</dd></div>
-        <div><dt>Contact</dt><dd>+41 21 510 42 18<br>contact@cabinet-equilibre-lausanne.ch</dd></div>
+        <div><dt>Contact</dt><dd>+41 21 510 42 18<br>contact@cabinet-equilibre-lausanne.ch</dd></div>
         <div><dt>Responsable</dt><dd>La direction du cabinet<br>(personne fictive)</dd></div>
         <div><dt>Hébergement</dt><dd>Hébergeur générique<br>Centre de données en Suisse</dd></div>
-        <div><dt>Données de santé</dt><dd>Données sensibles traitées conformément à la nLPD et au secret professionnel — aucune donnée réelle n’est collectée sur cette page de démonstration.</dd></div>
-        <div><dt>Conception</dt><dd>Wahl BI Consulting<br>Agence web · Suisse</dd></div>
+        <div><dt>Données de santé</dt><dd>Données sensibles traitées conformément à la nLPD et au secret professionnel. Aucune donnée réelle n’est collectée sur cette page de démonstration.</dd></div>
+        <div><dt>Conception</dt><dd>Wahl BI Consulting<br>Informatique décisionnelle et sites web · Suisse</dd></div>
       </dl>
     </div>
   </section>
@@ -1043,10 +1055,13 @@
     if (form && msg) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        msg.textContent = 'Merci ! Ceci est un site de démonstration : votre message n’a pas été envoyé ni enregistré. Sur un site réel, votre demande arriverait directement au cabinet.';
+        if (!form.checkValidity()) { form.reportValidity(); return; }
         msg.classList.add('show');
-        msg.focus && msg.focus();
-        msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        msg.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' });
+        setTimeout(function () {
+          msg.textContent = 'Merci\u202f! Ceci est un site de démonstration\u00a0: votre message n’a été ni envoyé ni enregistré. Sur un site réel, votre demande arriverait directement au cabinet.';
+        }, 100);
       });
     }
   })();
