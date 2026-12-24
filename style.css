@@ -114,7 +114,7 @@ address{font-style:normal;margin-top:10px}address a{display:inline-block;padding
 #form-rdv{grid-template-columns:1fr}.choix{display:grid;grid-template-columns:1fr 1fr;gap:0 50px}.choix h2{grid-column:1/3}.choix .avec-js{margin-top:20px}.contact,.recap{grid-column:1}
 .infos{grid-column:1/13}.horaires{grid-column:1/7}.acces{grid-column:7/13}
 }
-@media (max-width:900px){
+@media (max-width:960px){
 .menu{display:block;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:var(--encre);color:#fff;font-weight:600}
 .tete{padding-block:12px}.tete nav{display:none;position:absolute;left:var(--bord);right:var(--bord);top:100%;flex-direction:column;align-items:stretch;gap:0;padding:12px 20px 20px;border-radius:16px;background:#fff;box-shadow:0 18px 50px #1f214740}.tete nav.ouvert{display:flex;margin:0;color:inherit;font-weight:400}.tete nav a:not(.bouton){padding:14px 0;border-bottom:1px solid #1f214726}.tete nav .bouton{margin-top:16px}
 .soins{grid-template-columns:minmax(0,1fr);padding-block:80px}

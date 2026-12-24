@@ -162,7 +162,7 @@ function agencer() {
 }
 agenda.addEventListener("change", (e) => { const [j, t] = e.target.value.split("/").map(Number); choix = { j, t }; $("#creneau-erreur").hidden = true; $("#recap").replaceChildren(); });
 agenda.addEventListener("keydown", (e) => { // gauche et droite changent de jour, haut et bas d'heure
-  if (!/^Arrow(Left|Right)$/.test(e.key) || e.target.name !== "creneau" || matchMedia("(max-width:900px)").matches) return; e.preventDefault(); const [j, t] = e.target.value.split("/").map(Number), s = e.key === "ArrowRight" ? 1 : -1;
+  if (!/^Arrow(Left|Right)$/.test(e.key) || e.target.name !== "creneau" || matchMedia("(max-width:960px)").matches) return; e.preventDefault(); const [j, t] = e.target.value.split("/").map(Number), s = e.key === "ArrowRight" ? 1 : -1;
   for (let k = j + s; k >= 0 && k < JOURS.length; k += s) { const l = libres(JOURS[k], duree()); if (!l.length) continue; const v = l.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a), i = $(`[value="${k}/${v}"]`, agenda); i.focus(); i.click(); return; }
 });
 $(".type").addEventListener("change", () => { const avant = choix; agencer(); $("#recap").replaceChildren(); if (avant && !choix) montrer("creneau", "Cette heure n'est pas libre pour cette durée. Choisir une autre heure."); });
