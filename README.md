@@ -1,8 +1,21 @@
 # template-physio
 
-Site vitrine de **démonstration** — Cabinet Équilibre (entreprise fictive), secteur « physio ».
-Réalisé par **Wahl BI Consulting** — https://wahl-bi-consulting.ch
+Site de démonstration : Cabinet Équilibre, cabinet de physiothérapie fictif à Lausanne. Réalisé par [Wahl BI Consulting](https://wahl-bi-consulting.ch).
 
-- Une page, **statique**, **sans aucune photo** (100 % CSS/SVG, zéro risque de copyright).
-- Mentions légales neutres + disclaimer « démonstration fictive ».
-- Déploiement Vercel · sous-domaine cible : `physio.wahl-bi-consulting.ch`
+- Site statique sans construction ni dépendance, publié par GitHub Pages sur `physio.wahl-bi-consulting.ch`.
+- Aucune photo, aucune requête externe, aucun cookie, rien n'est envoyé.
+
+## Fichiers
+
+- `corps.js` : la silhouette. Un champ de distance décrit les volumes du corps ; il devient un maillage (dans un atelier séparé du fil principal), articulé par 17 os et rendu en WebGL 2.
+- `poses.js` : les sept mouvements doux et leur mobilier.
+- `app.js` : choix de la zone, rotation, mouvement, agenda, délai de l'ordonnance, demande de rendez-vous.
+- `corps.webp`, `seance-1.webp` à `seance-4.webp`, `salle.webp` : images calculées par le même code. Pour les refaire après une modification : `node outils/images.mjs <adresse locale> .` (Playwright requis, scènes dans `outils/scenes.js`).
+- `mentions-legales.html`, `404.html`, `style.css`, `polices/` (Atkinson Hyperlegible Next, licence SIL OFL).
+
+## Règles de calcul
+
+- Créneaux : horaires du site, première séance 60 minutes, suivi 45 minutes, dix prochains jours ouverts hors jours fériés vaudois. Les plages occupées sont un exemple tiré de la date.
+- Ordonnance : première séance au plus tard 35 jours après la date indiquée.
+
+Essai local : servir le dossier avec n'importe quel serveur statique (`npx serve .`).
