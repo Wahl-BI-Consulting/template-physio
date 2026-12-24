@@ -7,14 +7,15 @@ export const espalier = (x, z, l = .9) => [...[-1, 1].map((a) => [[x + a * l / 2
 export const ballon = (x, z, r = .32) => [[[x, r, z], [2 * r, 2 * r, 2 * r], r, PECHE]];
 
 /* ---------- Scènes de la première séance et de la salle ---------- */
-const FLEXION = { sol: [0, -.232, -.2], bassin: [26, 0, 0], thorax: [-6, 0, 0], tete: [-12, 0, 0], cuisseG: [-86, 0, 6], cuisseD: [-86, 0, -6], jambeG: [80, 0, 0], jambeD: [80, 0, 0], piedG: [-20, 0, 0], piedD: [-20, 0, 0], brasG: [-104, 0, 0], brasD: [-104, 0, 0], avantG: [-6, 0, 0], avantD: [-6, 0, 0] };
-const PATIENT = { ...COUCHE, place: [.35, 0, 0], sol: [0, -.17, 0], cuisseD: [-62, 0, -2], jambeD: [92, 0, 0], piedD: [-6, 0, 0], tete: [2, 0, 0], brasG: [2, 0, 10], brasD: [2, 0, -10] };
+// tenue : 1 pour le physiothérapeute, 2 pour le patient aux cheveux gris
+const FLEXION = { tenue: 2, sol: [0, -.232, -.2], bassin: [26, 0, 0], thorax: [-6, 0, 0], tete: [-12, 0, 0], cuisseG: [-86, 0, 6], cuisseD: [-86, 0, -6], jambeG: [80, 0, 0], jambeD: [80, 0, 0], piedG: [-20, 0, 0], piedD: [-20, 0, 0], brasG: [-104, 0, 0], brasD: [-104, 0, 0], avantG: [-6, 0, 0], avantD: [-6, 0, 0] };
+const PATIENT = { ...COUCHE, tenue: 2, place: [.35, 0, 0], sol: [0, -.17, 0], cuisseD: [-62, 0, -2], jambeD: [92, 0, 0], piedD: [-6, 0, 0], tete: [2, 0, 0], brasG: [2, 0, 10], brasD: [2, 0, -10] };
 const SOIGNANT = { tenue: 1, place: [.02, 0, -.52], bassin: [6, 0, 0], thorax: [12, 0, 0], cou: [10, 0, 0], tete: [14, 0, 0], cuisseG: [-6, 0, 3], cuisseD: [-6, 0, -3], brasG: [-16, -34, -11], avantG: [-105, 5, 0], brasD: [-6, 28, 0], avantD: [-68, -8, 0] };
 export const SEANCE = [
-  { cadre: 2.08, cible: [0, .92, .02], angle: -52, etendue: 1.5, blocs: [...chaise(0, -.62), ...tabouret(0, .68, .44)], contacts: [[0, -.56, .36, .36], [0, .62, .36, .36]], corps: [{ ...ASSIS, place: [0, 0, -.64] }, { ...ASSIS, tenue: 1, place: [0, 0, .66], tour: 180, thorax: [8, 0, 0], tete: [-4, 0, 0], brasD: [-20, -8, 0], avantD: [-62, 0, 0] }] },
-  { cadre: 2.08, cible: [.24, .92, -.1], angle: 8, etendue: 1.5, contacts: [[0, 0, .3, .24], [.5, -.42, .3, .24]], corps: [{ brasG: [0, 0, 80], avantG: [0, 0, 4], tete: [0, 8, 0] }, { tenue: 1, place: [.56, 0, -.4], tete: [8, -12, 0], brasD: [-25, 23, 10], avantD: [-105, -1, 0], brasG: [-35, -45, -11], avantG: [-106, 20, 0] }] },
+  { cadre: 2.08, cible: [0, .92, .02], angle: -52, etendue: 1.5, blocs: [...chaise(0, -.62), ...tabouret(0, .68, .44)], contacts: [[0, -.56, .36, .36], [0, .62, .36, .36]], corps: [{ ...ASSIS, tenue: 2, place: [0, 0, -.64] }, { ...ASSIS, tenue: 1, place: [0, 0, .66], tour: 180, thorax: [8, 0, 0], tete: [-4, 0, 0], brasD: [-20, -8, 0], avantD: [-62, 0, 0] }] },
+  { cadre: 2.08, cible: [.24, .92, -.1], angle: 8, etendue: 1.5, contacts: [[0, 0, .3, .24], [.5, -.42, .3, .24]], corps: [{ tenue: 2, brasG: [0, 0, 80], avantG: [0, 0, 4], tete: [0, 8, 0] }, { tenue: 1, place: [.56, 0, -.4], tete: [8, -12, 0], brasD: [-25, 23, 10], avantD: [-105, -1, 0], brasG: [-35, -45, -11], avantG: [-106, 20, 0] }] },
   { cadre: 2.08, cible: [.12, .92, 0], angle: 8, etendue: 1.6, blocs: table(.1, 0), contacts: [[.1, 0, 1.1, .5]], corps: [PATIENT, SOIGNANT] },
-  { cadre: 2.08, cible: [0, .92, .14], angle: -52, etendue: 1.5, contacts: [[0, 0, .3, .3]], corps: [FLEXION] },
+  { cadre: 2.08, cible: [0, .92, .2], angle: -52, etendue: 1.5, contacts: [[0, 0, .3, .3]], corps: [FLEXION] },
 ];
 // La salle, vue sans plafond ni quatrième mur
 const MUR = "#D9DDF6", mur = (x0, x1, y0, y1, z0, z1, col = MUR) => [[(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], [x1 - x0, y1 - y0, z1 - z0], .008, col], X = 2.75, Z = 1.75;

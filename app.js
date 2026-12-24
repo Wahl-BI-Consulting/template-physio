@@ -70,10 +70,11 @@ function dessiner() {
 }
 const redessiner = () => { if (!attendu) { attendu = true; requestAnimationFrame(dessiner); } };
 function projeter(p) { // même caméra que la figure, utilisable avant elle
-  const [w, h] = [plateau.clientWidth, plateau.clientHeight], a = etat.angle * Math.PI / 180, x = p[0] * Math.cos(a) + p[2] * Math.sin(a), y = p[1] - .9, z = -p[0] * Math.sin(a) + p[2] * Math.cos(a), s = Math.sin(.088), c = Math.cos(.088), prof = 6.4 - (y * s + z * c), f = 6.4 / 1.98 * h / prof; return [w / 2 + x * f, h / 2 - (y * c - z * s) * f];
+  const [w, h] = [plateau.clientWidth, plateau.clientHeight], a = etat.angle * Math.PI / 180, x = p[0] * Math.cos(a) + p[2] * Math.sin(a), y = p[1] - .9, z = -p[0] * Math.sin(a) + p[2] * Math.cos(a), s = Math.sin(.088), c = Math.cos(.088), prof = 6.4 - (y * s + z * c), f = 6.4 / 1.98 * (figure ? h : Math.min(h, w * 1200 / 880)) / prof; return [w / 2 + x * f, h / 2 - (y * c - z * s) * f, f];
 }
 function tracer() {
   const w = plateau.clientWidth, boite = plateau.getBoundingClientRect(); let s = "";
+  if (!figure) for (const m of marques(etat.zone, etat.cote)) { const [x, y, f] = projeter(m.c); s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(m.r[0] * f).toFixed(1)}" ry="${(m.r[1] * f).toFixed(1)}"/>`; }
   for (const b of $$("#zones button")) {
     const id = b.dataset.zone, z = ZONES[id], gauche = z.ecran[0] === "g", choisi = id === etat.zone, pts = (z.paire ? marques(id, choisi ? etat.cote : "2") : marques(id)).map((m) => projeter(m.c)).sort((p, q) => gauche ? p[0] - q[0] : q[0] - p[0]), p = pts[0], r = b.getBoundingClientRect(), x = gauche ? r.right - boite.left + 2 : r.left - boite.left - 2, y = r.top + r.height / 2 - boite.top;
     if (gauche ? p[0] < x + 6 : p[0] > x - 6) continue; const k = gauche ? Math.min(x + 22, p[0]) : Math.max(x - 22, p[0]);
@@ -83,6 +84,7 @@ function tracer() {
 const norme = (a) => ((a + 180) % 360 + 360) % 360 - 180, face = (a) => { const v = Math.abs(norme(a)); return v < 62 ? "De face" : v < 118 ? "De profil" : "De dos"; };
 function poserAngle(a) { etat.angle = norme(a); curseur.value = Math.round(etat.angle); $("#angle-lu").textContent = face(etat.angle); curseur.setAttribute("aria-valuetext", face(etat.angle)); figure ? redessiner() : tracer(); }
 function tournerVers(a) {
+  if (!figure) { const dos = Math.abs(norme(a)) > 90, i = $("#attente"); a = dos ? 156 : -32; if (dos !== i.src.endsWith("dos.webp")) { i.src = dos ? "corps-dos.webp" : "corps.webp"; i.alt = dos ? "Silhouette debout, vue de dos" : "Silhouette debout, vue de trois quarts"; } }
   cancelAnimationFrame(tour); const de = etat.angle, d = norme(a - de), t0 = performance.now(); if (calme.matches || !figure || Math.abs(d) < 2) return poserAngle(a);
   const pas = (t) => { const k = borne((t - t0) / 750, 0, 1), e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; poserAngle(de + d * e); if (k < 1) tour = requestAnimationFrame(pas); }; tour = requestAnimationFrame(pas);
 }
