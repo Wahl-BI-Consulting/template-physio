@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Cabinet Équilibre, physiothérapie à Lausanne</title>
-<meta name="description" content="Physiothérapie à Lausanne, sur rendez-vous du lundi au samedi. Montrez où vous avez mal, voyez un mouvement doux et choisissez l’heure de la première séance.">
+<meta name="description" content="Physiothérapie à Lausanne, sur rendez-vous du lundi au samedi. Montrez où vous avez mal, choisissez une heure et préparez la première séance.">
 <link rel="canonical" href="https://physio.wahl-bi-consulting.ch/">
 <meta name="theme-color" content="#EEF0FB">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CH">
 <meta property="og:site_name" content="Cabinet Équilibre">
 <meta property="og:title" content="Cabinet Équilibre, physiothérapie à Lausanne">
-<meta property="og:description" content="Montrez où vous avez mal, voyez un mouvement doux et choisissez l’heure de la première séance.">
+<meta property="og:description" content="Montrez où vous avez mal, choisissez une heure et préparez la première séance.">
 <meta property="og:url" content="https://physio.wahl-bi-consulting.ch/">
 <meta property="og:image" content="https://physio.wahl-bi-consulting.ch/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <a class="saut" href="#contenu">Aller au contenu</a>
 <aside class="demo" aria-label="Avertissement">Site de démonstration : entreprise fictive, réalisé par <a href="https://wahl-bi-consulting.ch">Wahl BI Consulting</a></aside>
 <header class="tete">
-  <a class="nom" href="#contenu">Cabinet Équilibre</a>
+  <a class="nom" href="#contenu">Cabinet Équilibre <span>Physiothérapie à Lausanne</span></a>
   <button class="menu avec-js" type="button" aria-expanded="false" aria-controls="liens">Menu</button>
   <nav id="liens" aria-label="Principale">
     <a href="#seance">Première séance</a>
@@ -45,7 +45,9 @@
 <section class="corps" aria-labelledby="titre">
   <div class="intro">
     <h1 id="titre">Où <span class="uni">avez-vous</span> mal ?</h1>
-    <p>Touchez la silhouette. Elle indique les motifs fréquents, un mouvement à essayer et ce que comprend la première séance.</p>
+    <p>Touchez la silhouette. Elle indique les motifs fréquents, les signes qui demandent un médecin et ce que comprend la première séance.</p>
+    <p class="appel">Rendez-vous aussi par téléphone<a href="tel:+41210000000">021 000 00 00</a><span class="ouvert avec-js"></span></p>
+    <p class="urgence"><b>Appeler le 144</b> pour une oppression dans la poitrine, un souffle court ou un trouble soudain de la parole.</p>
     <p class="discret">Informations générales, sans diagnostic. En cas de doute, l’avis d’un médecin passe avant.</p>
     <noscript><p>La silhouette demande JavaScript. Rendez-vous par téléphone au <a href="tel:+41210000000">021 000 00 00</a>.</p></noscript>
   </div>
@@ -73,14 +75,14 @@
       <label><input type="radio" name="cote" value="2"><span>Les deux</span></label>
     </fieldset>
     <p id="zone-motifs">Douleur en levant le bras ou la nuit sur le côté, tendon irrité, épaule qui se raidit, suites d’une opération.</p>
+    <h3>À la première séance</h3>
+    <p id="zone-seance">Le bras est levé de face, de côté et dans le dos pour repérer l’angle qui fait mal. La force se teste ensuite contre la main du physiothérapeute.</p>
     <div class="mouvement">
       <canvas id="geste" class="avec-js" role="img" aria-label="Personne debout qui lève les deux bras devant elle"></canvas>
       <button class="lire avec-js" id="lire" type="button" aria-pressed="false">Voir le mouvement</button>
-      <h3 id="geste-nom">Lever les bras</h3>
-      <p id="geste-texte">Debout, lever les deux bras devant soi jusqu’à la hauteur qui reste confortable. Tenir deux secondes, redescendre lentement. Huit fois. Arrêter si la douleur augmente.</p>
+      <h3 id="geste-nom">Geste de l’examen : lever les bras</h3>
+      <p id="geste-texte">Debout, les deux bras montent devant soi. Le physiothérapeute note la hauteur où la douleur commence et l’écart entre les deux côtés. Ce geste attend la séance.</p>
     </div>
-    <h3>À la première séance</h3>
-    <p id="zone-seance">Le bras est levé de face, de côté et dans le dos pour repérer l’angle qui fait mal. La force se teste ensuite contre la main du physiothérapeute.</p>
     <div class="medecin">
       <h3>Voir un médecin sans attendre</h3>
       <ul id="zone-medecin">
@@ -108,11 +110,11 @@
   <div id="soins">
     <h2>Les soins</h2>
     <dl>
-      <div><dt>Physiothérapie</dt><dd>Exercices dosés pour retrouver la force et l’amplitude d’une articulation.</dd></div>
+      <div><dt>Physiothérapie</dt><dd>Exercices dosés pour travailler la force et l’amplitude d’une articulation.</dd></div>
       <div><dt>Thérapie manuelle</dt><dd>Mobilisation des articulations et des tissus, à la main, sans geste brusque.</dd></div>
       <div><dt>Rééducation</dt><dd>Reprise par étapes après une opération, une fracture ou un accident.</dd></div>
       <div><dt>Massage thérapeutique</dt><dd>Travail des muscles en profondeur, en complément des exercices.</dd></div>
-      <div><dt>Prévention</dt><dd>Réglage du poste de travail et exercices d’entretien pour limiter les récidives.</dd></div>
+      <div><dt>Prévention</dt><dd>Réglage du poste de travail et exercices d’entretien, une fois le traitement terminé.</dd></div>
     </dl>
   </div>
   <div id="ordonnance">
@@ -164,7 +166,7 @@
   </div>
   <div class="horaires">
     <h3>Horaires</h3>
-    <p class="ouvert avec-js" id="ouvert"></p>
+    <p class="ouvert avec-js"></p>
     <table>
       <tbody id="jours">
         <tr><th scope="row">Lundi</th><td>8 h à 19 h</td></tr>

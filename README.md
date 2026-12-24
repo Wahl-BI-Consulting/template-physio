@@ -8,8 +8,8 @@ Site de démonstration : Cabinet Équilibre, cabinet de physiothérapie fictif �
 ## Fichiers
 
 - `corps.js` : la silhouette. Un champ de distance décrit les volumes du corps ; il devient un maillage (dans un atelier séparé du fil principal), articulé par 17 os et rendu en WebGL 2.
-- `poses.js` : les sept mouvements doux et leur mobilier.
-- `app.js` : choix de la zone, rotation, mouvement, agenda, délai de l'ordonnance, demande de rendez-vous.
+- `poses.js` : les sept gestes de l'examen et leur mobilier.
+- `app.js` : choix de la zone, rotation, geste de l'examen, agenda, délai de l'ordonnance, demande de rendez-vous.
 - `corps.webp`, `seance-1.webp` à `seance-4.webp`, `salle.webp` : images calculées par le même code. Pour les refaire après une modification : `node outils/images.mjs <adresse locale> .` (Playwright requis, scènes dans `outils/scenes.js`).
 - `mentions-legales.html`, `404.html`, `style.css`, `polices/` (Atkinson Hyperlegible Next, licence SIL OFL).
 

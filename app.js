@@ -12,37 +12,37 @@ const ZONES = {
   nuque: { nom: "Nuque", de: "la nuque", marques: [[[0, 1.487, -.03], [.075, .07, .09]]], vue: 146, ecran: ["d", 13],
     motifs: "Raideur au réveil, tension après des heures d'écran, douleur qui descend vers l'omoplate, suites d'un coup du lapin.",
     seance: "La rotation et l'inclinaison de la tête sont mesurées, puis la force des bras. Le soin commence par des mobilisations lentes, couché sur le dos.",
-    geste: ["Tourner la tête", "Assis, le dos contre le dossier. Tourner lentement la tête vers une épaule, revenir au centre, puis vers l'autre. Dix fois, sans forcer en fin de course.", "Personne assise qui tourne lentement la tête d'un côté puis de l'autre"],
+    geste: ["Tourner la tête", "Assis, la tête tourne d'un côté puis de l'autre. L'angle atteint se note à droite et à gauche, avec l'endroit où la douleur commence.", "Personne assise qui tourne lentement la tête d'un côté puis de l'autre"],
     medecin: ["Fièvre et nuque raide, ou mal de tête brutal : appeler le 144", "Vertige avec trouble de la parole ou de la vue : appeler le 144", "Perte de force ou fourmillements dans un bras", "Douleur apparue après une chute ou un choc"] },
   epaule: { nom: "Épaule", de: "l'épaule", paire: "f", marques: [[[.185, 1.41, -.008], [.085, .085, .085]]], vue: -32, ecran: ["g", 21],
     motifs: "Douleur en levant le bras ou la nuit sur le côté, tendon irrité, épaule qui se raidit, suites d'une opération.",
     seance: "Le bras est levé de face, de côté et dans le dos pour repérer l'angle qui fait mal. La force se teste ensuite contre la main du physiothérapeute.",
-    geste: ["Lever les bras", "Debout, lever les deux bras devant soi jusqu'à la hauteur qui reste confortable. Tenir deux secondes, redescendre lentement. Huit fois.", "Personne debout qui lève les deux bras devant elle"],
+    geste: ["Lever les bras", "Debout, les deux bras montent devant soi. Le physiothérapeute note la hauteur où la douleur commence et l'écart entre les deux côtés.", "Personne debout qui lève les deux bras devant elle"],
     medecin: ["Douleur avec oppression dans la poitrine ou souffle court : appeler le 144", "Épaule déformée, ou bras impossible à lever après une chute", "Articulation rouge et chaude, avec de la fièvre"] },
   coude: { nom: "Coude et poignet", de: "le coude ou le poignet", paire: "m", marques: [[[.246, 1.122, -.012], [.06, .062, .062]], [[.29, .862, .022], [.045, .045, .045]]], vue: -40, ecran: ["g", 42],
     motifs: "Coude douloureux en portant un sac, poignet irrité par la souris, pouce sensible en tournant une clé, suites d'une fracture ou d'un plâtre.",
     seance: "La force de préhension et la rotation de l'avant-bras sont comparées des deux côtés. Les gestes du travail sont refaits sur place pour trouver celui qui irrite.",
-    geste: ["Plier le poignet", "Assis, l'avant-bras à l'horizontale. Monter la main, puis la laisser descendre, doigts détendus. Quinze fois de chaque côté.", "Personne assise, avant-bras à l'horizontale, qui monte et descend la main"],
+    geste: ["Plier le poignet", "Assis, l'avant-bras à l'horizontale, la main monte puis descend. L'amplitude se compare d'un poignet à l'autre.", "Personne assise, avant-bras à l'horizontale, qui monte et descend la main"],
     medecin: ["Déformation ou forte enflure après une chute", "Main froide, pâle ou insensible", "Articulation rouge et chaude, avec de la fièvre"] },
   dos: { nom: "Dos", de: "le dos", marques: [[[0, 1.16, -.1], [.115, .23, .09]]], vue: 156, ecran: ["d", 33],
     motifs: "Bas du dos bloqué après un effort, raideur du matin, douleur qui descend dans une jambe, fatigue en position assise.",
     seance: "Le dos se penche dans chaque direction, puis les réflexes et la force des jambes sont vérifiés. Les gestes qui soulagent sont retenus pour la suite.",
-    geste: ["Ramener un genou", "Couché sur le dos, les genoux pliés. Ramener un genou vers la poitrine, tenir deux secondes, reposer le pied. Huit fois par jambe.", "Personne couchée sur le dos qui ramène un genou vers la poitrine"],
-    medecin: ["Difficulté à uriner ou perte de sensation entre les jambes : aux urgences, le jour même", "Jambe qui perd sa force", "Fièvre ou perte de poids inexpliquée", "Douleur vive après une chute ou un accident"] },
+    geste: ["Ramener un genou", "Couché sur le dos, un genou vient vers la poitrine. Le physiothérapeute regarde comment le bassin et le bas du dos suivent.", "Personne couchée sur le dos qui ramène un genou vers la poitrine"],
+    medecin: ["Difficulté à uriner ou perte de sensation entre les jambes : aux urgences, tout de suite", "Jambe qui perd soudain sa force", "Fièvre ou perte de poids inexpliquée", "Douleur vive après une chute ou un accident"] },
   hanche: { nom: "Hanche", de: "la hanche", paire: "f", marques: [[[.135, .925, 0], [.075, .1, .115]]], vue: -46, ecran: ["d", 51],
     motifs: "Douleur à l'aine en se levant, gêne sur le côté en marchant, raideur pour lacer une chaussure, suites d'une prothèse.",
     seance: "La marche est observée sur quelques mètres. La hanche est ensuite mobilisée couché, puis la force des fessiers se teste de chaque côté.",
-    geste: ["Écarter la jambe", "Debout, une main sur un dossier. Écarter la jambe tendue sur le côté, tenir deux secondes, revenir. Dix fois de chaque côté, le buste droit.", "Personne debout, une main sur une chaise, qui écarte une jambe sur le côté"],
+    geste: ["Écarter la jambe", "Debout, une main sur un dossier, la jambe s'écarte sur le côté. Le physiothérapeute regarde si le bassin reste droit.", "Personne debout, une main sur une chaise, qui écarte une jambe sur le côté"],
     medecin: ["Appui impossible après une chute", "Jambe raccourcie ou tournée vers l'extérieur après une chute : appeler le 144", "Douleur vive avec de la fièvre"] },
   genou: { nom: "Genou", de: "le genou", paire: "m", marques: [[[.098, .505, .01], [.072, .085, .085]]], vue: -28, ecran: ["g", 68],
     motifs: "Douleur dans les escaliers, genou qui gonfle après la marche, entorse, suites d'une opération du ménisque ou d'un ligament.",
     seance: "Le genou est plié et tendu, puis sa stabilité se teste. Une flexion lente devant le miroir montre comment la charge se répartit.",
-    geste: ["Tendre la jambe", "Assis, le dos contre le dossier. Tendre une jambe devant soi, tenir deux secondes, reposer le pied. Dix fois par jambe.", "Personne assise qui tend une jambe devant elle"],
+    geste: ["Tendre la jambe", "Assis, la jambe se tend devant soi. Le physiothérapeute note l'angle atteint et compare avec l'autre genou.", "Personne assise qui tend une jambe devant elle"],
     medecin: ["Mollet gonflé, chaud et douloureux : consulter le jour même", "Gonflement rapide après un choc ou une torsion", "Genou bloqué, ou appui impossible"] },
   cheville: { nom: "Cheville", de: "la cheville", paire: "f", marques: [[[.106, .088, -.006], [.056, .07, .06]]], vue: -52, ecran: ["d", 86],
     motifs: "Entorse récente ou qui se répète, tendon d'Achille douloureux, raideur après un plâtre, talon sensible aux premiers pas du matin.",
     seance: "L'équilibre sur une jambe est chronométré des deux côtés. La cheville est mobilisée à la main, puis le tendon travaille en charge légère.",
-    geste: ["Monter sur la pointe des pieds", "Debout, les mains sur un dossier. Monter sur la pointe des pieds, tenir deux secondes, redescendre lentement. Dix fois.", "Personne debout, les mains sur un dossier, qui monte sur la pointe des pieds"],
+    geste: ["Monter sur la pointe des pieds", "Debout, les mains sur un dossier, les talons se soulèvent puis redescendent. Le physiothérapeute regarde l'appui et la hauteur atteinte.", "Personne debout, les mains sur un dossier, qui monte sur la pointe des pieds"],
     medecin: ["Quatre pas impossibles après une entorse", "Pied déformé, froid ou insensible", "Mollet gonflé et douloureux : consulter le jour même"] },
 };
 const TORSE = "Une douleur dans la poitrine ou le ventre se montre à un médecin. Oppression ou souffle court : appeler le 144.";
@@ -87,7 +87,7 @@ function tournerVers(a) {
   const pas = (t) => { const k = borne((t - t0) / 750, 0, 1), e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; poserAngle(de + d * e); if (k < 1) tour = requestAnimationFrame(pas); }; tour = requestAnimationFrame(pas);
 }
 
-/* ---------- Mouvement doux ---------- */
+/* ---------- Geste de l'examen ---------- */
 let meuble = null;
 function dessinerGeste(t) { if (!figure) return; const m = MOUVEMENTS[etat.zone]; if (meuble?.zone !== etat.zone) meuble = { zone: etat.zone, d: m.blocs && figure.charger(mobilier(m.blocs)) }; peindre(geste, { ...m, pose: m.pose(t), decor: meuble.d }); }
 function image(t) { if (!lecture) return; if (visible && !document.hidden) dessinerGeste((t - debut) / 1000 / MOUVEMENTS[etat.zone].s % 1); requestAnimationFrame(image); }
@@ -99,7 +99,7 @@ new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(geste
 function choisir(id, cote, { descendre = false, angle } = {}) {
   const z = ZONES[id], change = id !== etat.zone; etat.zone = id; if (cote) etat.cote = cote; else if (change) etat.cote = "d"; etat.vise = null; alerte.textContent = "";
   for (const b of $$("#zones button")) b.setAttribute("aria-pressed", b.dataset.zone === id);
-  $("#zone-nom").textContent = z.nom; $("#zone-motifs").textContent = texte(z.motifs); $("#zone-seance").textContent = texte(z.seance); $("#geste-nom").textContent = z.geste[0]; $("#geste-texte").textContent = texte(z.geste[1] + " Arrêter si la douleur augmente."); geste.setAttribute("aria-label", z.geste[2]);
+  $("#zone-nom").textContent = z.nom; $("#zone-motifs").textContent = texte(z.motifs); $("#zone-seance").textContent = texte(z.seance); $("#geste-nom").textContent = texte(`Geste de l'examen : ${z.geste[0].toLowerCase()}`); $("#geste-texte").textContent = texte(z.geste[1] + " Ce geste attend la séance."); geste.setAttribute("aria-label", z.geste[2]);
   $("#zone-medecin").replaceChildren(...z.medecin.map((m) => el("li", { texte: texte(m) })));
   $("#cote").hidden = !z.paire; for (const r of $$("[name=cote]")) { r.checked = r.value === etat.cote; r.nextElementSibling.textContent = { d: z.paire === "m" ? "Droit" : "Droite", g: "Gauche", 2: "Les deux" }[r.value]; }
   $("#vers-rdv").textContent = texte(`Choisir une heure pour ${precis()}`); $("#motif").value = id; aideMotif(true);
@@ -200,7 +200,7 @@ $("#form-rdv").addEventListener("submit", (e) => {
 
 /* ---------- Horaires du jour, menu ---------- */
 { const l = $$("#jours tr"), n = auj.getDay(); l[(n + 6) % 7].classList.add("ce-jour"); const h = auj.getHours() + auj.getMinutes() / 60, H = HEURES[n]; let m;
-  if (!ferme(auj) && h >= H[0] && h < H[1]) m = `Ouvert aujourd'hui jusqu'à ${heure(H[1])}`; else if (!ferme(auj) && h < H[0]) m = `Ouvre aujourd'hui à ${heure(H[0])}`; else { const d = JOURS[0]; m = `Fermé, réouverture ${longue(d)} à ${heure(HEURES[d.getDay()][0])}`; } $("#ouvert").textContent = texte(m); }
+  if (!ferme(auj) && h >= H[0] && h < H[1]) m = `Ouvert aujourd'hui jusqu'à ${heure(H[1])}`; else if (!ferme(auj) && h < H[0]) m = `Ouvre aujourd'hui à ${heure(H[0])}`; else { const d = JOURS[0]; m = `Fermé, réouverture ${longue(d)} à ${heure(HEURES[d.getDay()][0])}`; } for (const o of $$(".ouvert")) o.textContent = texte(m); }
 { const b = $(".menu"), nav = $("#liens"), ouvrir = (o) => { b.setAttribute("aria-expanded", o); nav.classList.toggle("ouvert", o); }; b.addEventListener("click", () => ouvrir(b.getAttribute("aria-expanded") !== "true")); nav.addEventListener("click", (e) => e.target.closest("a") && ouvrir(false)); addEventListener("keydown", (e) => { if (e.key === "Escape" && b.getAttribute("aria-expanded") === "true") { ouvrir(false); b.focus(); } }); addEventListener("pointerdown", (e) => { if (!e.target.closest(".tete")) ouvrir(false); }); }
 
 agencer(); choisir("epaule", "d"); if (datee.value) delai();

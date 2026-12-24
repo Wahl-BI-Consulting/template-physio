@@ -1,4 +1,4 @@
-// Postures (degrés), mouvements doux et mobilier. Un membre qui pend part vers l'avant avec un angle x négatif ; un buste se penche avec un angle x positif.
+// Postures (degrés), gestes de l'examen et mobilier. Un membre qui pend part vers l'avant avec un angle x négatif ; un buste se penche avec un angle x positif.
 export const BOIS = "#E9D9C6", TOILE = "#A9AFE6", ENCRE = "#2B2E63", BLANC = "#F7F7FE", PECHE = "#F7B98C";
 const entre = (a, b, k) => a + (b - a) * k;
 const tenue = (t) => { const k = t % 1; return k < .3 ? .5 - .5 * Math.cos(k / .3 * Math.PI) : k < .55 ? 1 : k < .85 ? .5 + .5 * Math.cos((k - .55) / .3 * Math.PI) : 0; }; // monter, tenir, redescendre, attendre
