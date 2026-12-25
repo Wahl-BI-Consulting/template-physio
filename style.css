@@ -168,6 +168,8 @@ body{font-size:21px}h3{font-size:23px}.intro p{font-size:23px}.intro .urgence,.m
 @media screen and (max-width:760px){
 .a4{aspect-ratio:auto;padding:26px 20px 22px;font-size:16px}.a4 header{display:block}.a4 header p{margin-top:8px;text-align:left}.a4 dl div{grid-template-columns:1fr;gap:0}.a4-douleur,.a4-bas{grid-template-columns:minmax(0,1fr);gap:22px}.a4 .coches{gap:6px 18px}
 }
+/* Couleurs forcées par le système : les choix et le curseur restent visibles */
+@media (forced-colors:active){.cote input:checked+span,.type input:checked+span,.creneau input:checked+span,.puces input:checked+span,.vite [aria-pressed=true],.onglets [aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}.type input:checked+span small,.vite [aria-pressed=true] b{color:inherit}input[type=range]::-webkit-slider-runnable-track{forced-color-adjust:none;background:CanvasText}}
 @page{size:A4 portrait;margin:10mm 14mm 8mm}
 @media print{
 html{scroll-behavior:auto}body{background:#fff;font-size:15px}body>:not(main),main>:not(.apport),.remplir{display:none!important}.apport{display:block;padding:0;background:none}.a4{display:block;aspect-ratio:auto;max-width:none;padding:0;box-shadow:none;break-inside:avoid}.a4.serre{zoom:.86}
