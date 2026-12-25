@@ -17,6 +17,8 @@ Site de démonstration : Cabinet Équilibre, cabinet de physiothérapie fictif �
 ## Règles de calcul
 
 - Créneaux : horaires du site, première séance 60 minutes, suivi 45 minutes, dix prochains jours ouverts hors jours fériés vaudois. Les plages occupées sont un exemple tiré de la date.
-- Ordonnance : première séance au plus tard 35 jours après la date indiquée.
+- Ordonnance : première séance au plus tard 35 jours après la date indiquée (art. 5 OPAS, RS 832.112.31).
+- Heures proposées : la première libre, un matin, une fin de journée ; jamais après le délai de l'ordonnance.
+- Santé : aucun exercice chiffré, aucun diagnostic ; le geste animé est celui que le physiothérapeute regarde à l'examen.
 
 Essai local : servir le dossier avec n'importe quel serveur statique (`npx serve .`).

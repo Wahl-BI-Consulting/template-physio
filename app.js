@@ -115,7 +115,7 @@ addEventListener("beforeprint", peindreFeuille);
 function choisir(id, cote, { descendre = false, angle } = {}) {
   const z = ZONES[id], change = id !== etat.zone; etat.zone = id; if (cote) etat.cote = cote; else if (change) etat.cote = "d"; etat.vise = null; alerte.textContent = "";
   for (const b of $$("#zones button")) b.setAttribute("aria-pressed", b.dataset.zone === id);
-  $("#zone-nom").textContent = z.nom; $("#zone-motifs").textContent = texte(z.motifs); $("#zone-seance").textContent = texte(z.seance); $("#geste-nom").textContent = texte(`Geste de l'examen : ${z.geste[0].toLowerCase()}`); $("#geste-texte").textContent = texte(z.geste[1] + " Ce geste attend la séance."); geste.setAttribute("aria-label", z.geste[2]);
+  $("#zone-nom").textContent = z.nom; $("#zone-motifs").textContent = texte(z.motifs); $("#zone-seance").textContent = texte(z.seance); $("#geste-nom").textContent = texte(`Geste de l'examen : ${z.geste[0].toLowerCase()}`); $("#geste-texte").textContent = texte(z.geste[1] + " Ce geste se fait au cabinet."); geste.setAttribute("aria-label", z.geste[2]);
   $("#zone-medecin").replaceChildren(...z.medecin.map((m) => el("li", { texte: texte(m) })));
   $("#cote").hidden = !z.paire; for (const r of $$("[name=cote]")) { r.checked = r.value === etat.cote; r.nextElementSibling.textContent = { d: z.paire === "m" ? "Droit" : "Droite", g: "Gauche", 2: "Les deux" }[r.value]; }
   $("#vers-rdv").textContent = texte(`Choisir une heure pour ${precis()}`); $("#motif").value = id; aideMotif(true);
