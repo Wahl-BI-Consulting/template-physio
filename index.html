@@ -119,7 +119,7 @@
   </div>
   <div id="ordonnance">
     <h2>Avec une ordonnance</h2>
-    <p>L’assurance de base prend en charge jusqu’à neuf séances par ordonnance. La première doit avoir lieu dans les cinq semaines. La franchise et la quote-part restent dues.</p>
+    <p>L’assurance de base prend en charge jusqu’à neuf séances par ordonnance. La première doit avoir lieu dans les cinq semaines. Pour continuer après la neuvième, il faut une nouvelle ordonnance.</p>
     <div class="feuille">
       <p class="feuille-titre">Ordonnance de physiothérapie</p>
       <div class="avec-js"><label for="datee">Datée du</label><input type="date" id="datee" aria-describedby="datee-erreur"><p class="erreur" id="datee-erreur" hidden></p></div>
@@ -127,6 +127,13 @@
       <ol class="cases" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li></ol>
       <p class="delai" id="delai" aria-live="polite">La première séance a lieu au plus tard 35 jours après la date de l’ordonnance.</p>
     </div>
+    <h3>Qui paie</h3>
+    <dl class="paie">
+      <div><dt>Maladie</dt><dd>L’assurance de base, sur ordonnance. La franchise et la quote-part restent dues.</dd></div>
+      <div><dt>Accident</dt><dd>L’assurance-accidents quand elle accepte le cas, sans franchise ni quote-part. Pour qui n’en a pas, après la retraite par exemple, l’assurance de base prend le relais.</dd></div>
+      <div><dt>Sans ordonnance</dt><dd>L’assurance de base ne rembourse pas la séance.</dd></div>
+    </dl>
+    <p class="source">Règle des neuf séances et des cinq semaines : article 5 de l’ordonnance fédérale OPAS, RS 832.112.31.</p>
   </div>
 </section>
 
@@ -134,7 +141,7 @@
   <form id="form-rdv" novalidate>
     <div class="choix">
       <h2 id="t-rdv">Choisir une heure</h2>
-      <p>Au téléphone, le <a href="tel:+41210000000">021 000 00 00</a> répond aux heures d’ouverture. Un message reçoit une réponse dans la demi-journée ouvrée.</p>
+      <p>Au téléphone, le <a href="tel:+41210000000">021 000 00 00</a> répond aux heures d’ouverture. Un courriel reçoit une réponse dans la demi-journée ouvrée. Pour déplacer un rendez-vous, un appel la veille suffit.</p>
       <div class="avec-js">
         <fieldset class="type"><legend>Séance</legend>
           <label><input type="radio" name="type" value="60" checked><span>Première séance<small>60 minutes</small></span></label>
@@ -144,6 +151,8 @@
       </div>
     </div>
     <div class="agenda-bloc avec-js">
+      <div class="vite" id="vite" role="group" aria-label="Heures proposées"></div>
+      <p class="ou">Ou une autre heure, dans l’agenda des dix prochains jours ouverts.</p>
       <div class="onglets" id="onglets" role="group" aria-label="Jour"></div>
       <div class="agenda" id="agenda"></div>
       <p class="legende" id="legende"></p>
@@ -257,7 +266,7 @@
   <div class="acces">
     <h3>Adresse et accès</h3>
     <address>Chemin des Saules-Bleus 14<br>1007 Lausanne<br><a href="tel:+41210000000">021 000 00 00</a><br><a href="mailto:contact@cabinet-equilibre.example">contact@cabinet-equilibre.example</a></address>
-    <p>Bus 1, arrêt Dapples. Bus 6, arrêt Fontenay. Places réservées aux personnes à mobilité réduite à proximité.</p>
+    <p>Entrée sans marche. Bus 1, arrêt Dapples. Bus 6, arrêt Fontenay. Places réservées aux personnes à mobilité réduite à proximité.</p>
   </div>
 </section>
 </main>

@@ -173,10 +173,17 @@ function agencer() {
     return el("div", { class: `jour${j === actif ? " actif" : ""}${tard ? " tard" : ""}`, role: "group", "aria-label": longue(x) }, h, p);
   }));
   onglets.replaceChildren(...JOURS.map((x, j) => { const b = el("button", { type: "button", "aria-pressed": j === actif, class: choix?.j === j && j !== actif ? "pris" : "" }, dit(x, { weekday: "short" }).replace(".", "") + " ", el("b", { texte: x.getDate() })); b.addEventListener("click", () => { actif = j; agencer(); onglets.children[j].focus(); }); return b; }));
-  const apres = d === 1 && limite && JOURS.some((x) => cle(x) > cle(limite));
+  proposer(); const apres = d === 1 && limite && JOURS.some((x) => cle(x) > cle(limite));
   $("#legende").replaceChildren(...(apres ? [texte(`Heures à fond violet : après le ${dit(limite, { day: "numeric", month: "long" })}, délai de l'ordonnance pour la première séance. `)] : []), el("span", { class: "bureau", texte: texte("Les plages vides sont occupées, à titre d'exemple.") }));
 }
-agenda.addEventListener("change", (e) => { const [j, t] = e.target.value.split("/").map(Number); choix = { j, t }; $("#creneau-erreur").hidden = true; $("#recap").replaceChildren(); majFeuille(); });
+/* Trois heures proposées : peu de gestes pour qui souffre. Aucune ne dépasse le délai de l'ordonnance. */
+function proposer() {
+  const d = duree(), l = JOURS.flatMap((x, j) => d === 1 && limite && cle(x) > cle(limite) ? [] : libres(x, d).map((t) => ({ j, t }))), pris = [];
+  const trouver = (nom, si) => { const c = l.find((c) => si(c) && !pris.some((p) => p.c.j === c.j)) || l.find((c) => si(c) && !pris.some((p) => p.c === c)); if (c) pris.push({ nom, c }); };
+  trouver("Au plus tôt", () => true); trouver("Un matin", (c) => c.t < 11.5); trouver("En fin de journée", (c) => c.t >= 17);
+  $("#vite").replaceChildren(...pris.map(({ nom, c }) => { const b = el("button", { type: "button", "data-creneau": `${c.j}/${c.t}`, "aria-pressed": choix?.j === c.j && choix.t === c.t }, nom + " ", el("b", { texte: `${longue(JOURS[c.j])}, ${heure(c.t)}` })); b.addEventListener("click", () => { choix = c; actif = c.j; agencer(); $("#creneau-erreur").hidden = true; $("#recap").replaceChildren(); majFeuille(); $("#nom").focus(); }); return b; }));
+}
+agenda.addEventListener("change", (e) => { const [j, t] = e.target.value.split("/").map(Number); choix = { j, t }; proposer(); $("#creneau-erreur").hidden = true; $("#recap").replaceChildren(); majFeuille(); });
 agenda.addEventListener("keydown", (e) => { // gauche et droite changent de jour, haut et bas d'heure
   if (!/^Arrow(Left|Right)$/.test(e.key) || e.target.name !== "creneau" || matchMedia("(max-width:960px)").matches) return; e.preventDefault(); const [j, t] = e.target.value.split("/").map(Number), s = e.key === "ArrowRight" ? 1 : -1;
   for (let k = j + s; k >= 0 && k < JOURS.length; k += s) { const l = libres(JOURS[k], duree()); if (!l.length) continue; const v = l.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a), i = $(`[value="${k}/${v}"]`, agenda); i.focus(); i.click(); return; }

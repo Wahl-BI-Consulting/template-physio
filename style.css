@@ -76,6 +76,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0}
 .feuille-titre{font-weight:600;font-size:21px;padding-right:40px;margin-bottom:18px}
 .feuille label{display:block;font-size:16px;color:var(--moyen)}.feuille input{width:100%;max-width:240px;min-height:48px;padding:6px 12px;border:1.5px solid var(--moyen);border-radius:10px;background:#fff;font-size:18px}
 .cases-titre{margin-top:20px;font-size:16px;color:var(--moyen)}.cases{list-style:none;padding:0;margin-top:8px;display:grid;grid-template-columns:repeat(9,1fr);gap:6px}.cases li{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--moyen);border-radius:7px;background:#fff;font-size:16px;color:var(--moyen)}.cases li:first-child{background:var(--abricot);border-color:var(--encre);color:var(--encre);font-weight:600}
+#ordonnance>h3{margin-top:38px;font-size:24px}#ordonnance .paie{margin-top:12px}#ordonnance .paie div{grid-template-columns:9em minmax(0,1fr);padding:14px 0}#ordonnance .paie dt{font-size:18px}#ordonnance>.source{margin-top:14px;font-size:16px;color:var(--moyen)}
 .delai{margin-top:20px}.delai b{font-weight:600}
 .erreur{margin-top:6px;font-size:16px;color:#A32A18;font-weight:600}
 
@@ -88,7 +89,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0}
 .champ{margin-top:20px}.champ label{display:block}.champ input,.champ select{width:100%;min-height:50px;padding:8px 14px;border:1.5px solid #7D81BE;border-radius:12px;background:#2A2D5C;color:#fff;font-size:18px}.champ [aria-invalid=true]{border-color:#FFB9A3}
 .champ select{appearance:none;padding-right:40px;background:#2A2D5C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center}
 .aide,.legende{margin-top:8px;font-size:16px;color:#C9CDF0}.rdv .erreur{color:#FFB9A3}
-.onglets{display:none}.legende{margin-top:20px}
+.vite{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.vite button{min-height:76px;padding:11px 16px 13px;border:0;border-radius:12px;background:#DDE1F8;color:var(--encre);font-size:17px;line-height:1.3;text-align:left}.vite b{display:block;font-size:20px;font-weight:600}.vite button:hover{background:#fff}.vite [aria-pressed=true]{background:var(--abricot)}
+.ou{margin:18px 0 26px;font-size:17px;color:#C9CDF0}.onglets{display:none}.legende{margin-top:20px}
 .agenda{--h:46px;display:grid;grid-template-columns:42px repeat(10,minmax(0,1fr));gap:0 6px}
 .graduation{position:relative;margin-top:62px;font-size:15px;color:#C9CDF0;font-feature-settings:"tnum"}.graduation span{position:absolute;top:calc(var(--t)*var(--h));transform:translateY(-50%)}
 .date{height:62px;font-size:17px;line-height:1.2;font-weight:400;letter-spacing:0;text-align:center}.date b{display:block;font-size:24px;font-weight:600;font-feature-settings:"tnum"}.date span{display:none}.date i{font-style:normal}
@@ -139,6 +141,9 @@ address{font-style:normal;margin-top:10px}address a{display:inline-block;padding
 #form-rdv{grid-template-columns:1fr}.choix{display:grid;grid-template-columns:1fr 1fr;gap:0 50px}.choix h2{grid-column:1/3}.choix .avec-js{margin-top:20px}.contact,.recap{grid-column:1}
 .infos{grid-column:1/13}.horaires{grid-column:1/7}.acces{grid-column:7/13}
 }
+@media (min-width:1800px){
+body{font-size:21px}h3{font-size:23px}.intro p{font-size:23px}.intro .urgence,.mouvement p,.appel .ouvert,.ou{font-size:20px}.intro .discret,.aide,.legende,.tourner,.cote legend,.demo,.type legend,.type small,.champ label,.feuille label,.cases-titre,.reste,.pied,#ordonnance>.source{font-size:18px}.nom{font-size:26px}.nom span{font-size:19px}.zones button{font-size:24px}.apres{font-size:23px}#ordonnance .paie dt{font-size:21px}.creneau span{font-size:18px}
+}
 @media (max-width:1240px){.apport{grid-template-columns:minmax(0,1fr)}.remplir{max-width:760px}.a4{max-width:794px}}
 @media (max-width:960px){
 .apport{padding-block:80px}.menu{display:block;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:var(--encre);color:#fff;font-weight:600}
@@ -155,7 +160,7 @@ address{font-style:normal;margin-top:10px}address a{display:inline-block;padding
 .scene{position:static;height:auto;min-height:0;margin-top:10px}.plateau{height:min(136vw,600px)}.zones button{font-size:17px;white-space:normal;max-width:6.4em}.zones button[aria-pressed=true]{padding-inline:10px}
 .zone{padding-top:26px}
 .choix{display:block}.contact{grid-template-columns:1fr;gap:18px}.contact .bouton{margin-top:4px}
-.soins dl div{grid-template-columns:1fr}.feuille{padding:24px 20px}.cases{gap:4px}
+.soins dl div,#ordonnance .paie div{grid-template-columns:1fr}.vite{grid-template-columns:1fr}.vite button{min-height:64px}.feuille{padding:24px 20px}.cases{gap:4px}
 .cabinet{display:block;padding-top:30px}.salle{width:calc(100% + 2*var(--bord));max-width:none;margin-inline:calc(-1*var(--bord))}.horaires,.acces{margin-top:36px}
 .simple dl{grid-template-columns:1fr;gap:0}.simple dd{margin-bottom:12px}
 }
