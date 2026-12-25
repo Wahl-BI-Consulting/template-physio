@@ -157,7 +157,7 @@ function feries(a) { // canton de Vaud
 }
 const ferme = (d) => !HEURES[d.getDay()] || feries(d.getFullYear()).includes(cle(d)), dit = (d, o) => d.toLocaleDateString("fr-CH", o).replace(/ /g, NB), longue = (d) => dit(d, { weekday: "long", day: "numeric", month: "long" }).replace(/\b1\b/, "1er");
 const heure = (h) => `${Math.floor(h)}${NB}h${h % 1 ? NB + String(Math.round(h % 1 * 60)).padStart(2, "0") : ""}`;
-const auj = new Date(), JOURS = []; for (let i = 1; JOURS.length < 10; i++) { const d = jourPlus(auj, i); if (!ferme(d)) JOURS.push(d); }
+let auj; const JOURS = [], compter = () => { auj = new Date(); JOURS.length = 0; for (let i = 1; JOURS.length < 10; i++) { const d = jourPlus(auj, i); if (!ferme(d)) JOURS.push(d); } }; compter();
 
 /* Exemple d'occupation : tiré de la date, donc stable d'une visite à l'autre */
 function occupe(d) { const [o, f] = HEURES[d.getDay()], l = []; let g = +cle(d).replace(/-/g, "") * 2654435761 >>> 0; for (let t = o; t + .75 <= f; t += .75) { g = Math.imul(g ^ g >>> 15, 2246822519) + 374761393 >>> 0; if ((g >>> 8) % 100 < 27) l.push(t); } return l; }
@@ -199,7 +199,7 @@ function aideMotif(oui) { repris = oui; $("#motif-aide").textContent = oui ? tex
 motif.addEventListener("change", () => { if (ZONES[motif.value] && motif.value !== etat.zone) choisir(motif.value); else aideMotif(motif.value === etat.zone); $("#recap").replaceChildren(); }); // la silhouette et la feuille suivent
 
 /* ---------- Ordonnance ---------- */
-const datee = $("#datee"); datee.max = cle(auj); datee.min = cle(jourPlus(auj, -365));
+const datee = $("#datee"), borner = () => { datee.max = cle(auj); datee.min = cle(jourPlus(auj, -365)); }; borner();
 function delai() {
   const v = datee.value, out = $("#delai"), err = $("#datee-erreur"); const [a, m, j] = v.split("-").map(Number), d = v && new Date(a, m - 1, j), futur = d && cle(d) > cle(auj); limite = ordonnance = null; $("#recap").replaceChildren();
   err.hidden = !futur; err.textContent = futur ? texte("Cette date est à venir. Indiquer celle qui figure sur l'ordonnance.") : ""; datee.toggleAttribute("aria-invalid", !!futur); if (futur) datee.setAttribute("aria-invalid", "true");
@@ -236,8 +236,14 @@ $("#form-rdv").addEventListener("submit", (e) => {
 });
 
 /* ---------- Horaires du jour, menu ---------- */
-{ const l = $$("#jours tr"), n = auj.getDay(); l[(n + 6) % 7].classList.add("ce-jour"); const h = auj.getHours() + auj.getMinutes() / 60, H = HEURES[n]; let m;
+function direHoraires() { const l = $$("#jours tr"), n = auj.getDay(); l.forEach((x, i) => x.classList.toggle("ce-jour", i === (n + 6) % 7)); const h = auj.getHours() + auj.getMinutes() / 60, H = HEURES[n]; let m;
   if (!ferme(auj) && h >= H[0] && h < H[1]) m = `Ouvert aujourd'hui jusqu'à ${heure(H[1])}`; else if (!ferme(auj) && h < H[0]) m = `Ouvre aujourd'hui à ${heure(H[0])}`; else { const d = JOURS[0]; m = `Fermé, réouverture ${longue(d)} à ${heure(HEURES[d.getDay()][0])}`; } for (const o of $$(".ouvert")) o.textContent = texte(m); }
 { const b = $(".menu"), nav = $("#liens"), ouvrir = (o) => { b.setAttribute("aria-expanded", o); nav.classList.toggle("ouvert", o); }; b.addEventListener("click", () => ouvrir(b.getAttribute("aria-expanded") !== "true")); nav.addEventListener("click", (e) => e.target.closest("a") && ouvrir(false)); addEventListener("keydown", (e) => { if (e.key === "Escape" && b.getAttribute("aria-expanded") === "true") { ouvrir(false); b.focus(); } }); addEventListener("pointerdown", (e) => { if (!e.target.closest(".tete")) ouvrir(false); }); }
 
+// Page laissée ouverte : l'heure d'ouverture suit l'horloge, l'agenda avance au changement de jour et garde l'heure choisie si elle reste possible
+function veiller() {
+  const avant = cle(auj), garde = choix && cle(JOURS[choix.j]); compter(); direHoraires(); if (cle(auj) === avant) return;
+  borner(); const j = JOURS.findIndex((x) => cle(x) === garde); if (choix) choix = j < 0 ? null : { j, t: choix.t }; actif = Math.max(0, j); delai();
+}
+direHoraires(); setInterval(veiller, 60000); document.addEventListener("visibilitychange", veiller);
 agencer(); choisir("epaule", "d"); if (datee.value) delai();
