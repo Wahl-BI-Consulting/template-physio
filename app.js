@@ -96,10 +96,11 @@ function tournerVers(a) {
 /* ---------- Geste de l'examen ---------- */
 let meuble = null;
 function dessinerGeste(t) { if (!figure) return; const m = MOUVEMENTS[etat.zone]; if (meuble?.zone !== etat.zone) meuble = { zone: etat.zone, d: m.blocs && figure.charger(mobilier(m.blocs)) }; peindre(geste, { ...m, pose: m.pose(t), decor: meuble.d }); }
-function image(t) { if (!lecture) return; if (visible && !document.hidden) dessinerGeste((t - debut) / 1000 / MOUVEMENTS[etat.zone].s % 1); requestAnimationFrame(image); }
-function lire(oui) { const avant = lecture; lecture = oui; $("#lire").setAttribute("aria-pressed", oui); $("#lire").textContent = oui ? "Mettre en pause" : "Voir le mouvement"; if (oui && !avant) { debut = performance.now(); requestAnimationFrame(image); } }
+let prochaine = 0; const animer = () => { if (lecture && visible && !document.hidden && !prochaine) prochaine = requestAnimationFrame(image); }; // rien ne tourne hors écran
+function image(t) { prochaine = 0; if (!lecture || !visible) return; dessinerGeste((t - debut) / 1000 / MOUVEMENTS[etat.zone].s % 1); animer(); }
+function lire(oui) { const avant = lecture; lecture = oui; $("#lire").setAttribute("aria-pressed", oui); $("#lire").textContent = oui ? "Mettre en pause" : "Voir le mouvement"; if (oui && !avant) { debut = performance.now(); animer(); } }
 $("#lire").addEventListener("click", () => lire(!lecture));
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(geste);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; animer(); }).observe(geste); document.addEventListener("visibilitychange", animer);
 
 /* ---------- Face et dos, sur la feuille à apporter ---------- */
 let feuilleVue = false, feuilleVieille = true;
