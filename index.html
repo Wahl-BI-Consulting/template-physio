@@ -103,7 +103,7 @@
     <li style="--d:20"><img src="seance-3.webp" width="760" height="684" loading="lazy" alt="Une personne couchée sur la table, le genou plié, soutenue par le physiothérapeute"><p class="temps">30 à 50 min</p><h3>Le premier soin</h3><p>Mobilisations, travail des tissus ou exercice guidé, selon ce que l’examen a montré. Chaque geste est annoncé avant d’être fait.</p></li>
     <li style="--d:10"><img src="seance-4.webp" width="380" height="684" loading="lazy" alt="Une personne seule fait une flexion, les bras tendus devant elle"><p class="temps">50 à 60 min</p><h3>À refaire chez soi</h3><p>Un ou deux exercices appris ensemble, et la date de la suite.</p></li>
   </ol>
-  <p class="apres">Les séances suivantes durent 45 minutes. Prévoir un short pour la jambe, un débardeur pour l’épaule ou le dos.</p>
+  <p class="apres">Les séances suivantes durent 45 minutes. Prévoir un short pour la jambe, un débardeur pour l’épaule ou le dos. <a href="#feuille">Préparer la feuille à apporter</a></p>
 </section>
 
 <section class="soins" aria-label="Soins et ordonnance">
@@ -150,12 +150,87 @@
       <p class="erreur" id="creneau-erreur" hidden></p>
     </div>
     <div class="contact avec-js">
-      <div class="champ"><label for="nom">Nom et prénom</label><input id="nom" autocomplete="name" aria-describedby="nom-erreur"><p class="erreur" id="nom-erreur" hidden></p></div>
+      <div class="champ"><label for="nom">Nom et prénom</label><input id="nom" maxlength="70" autocomplete="name" aria-describedby="nom-erreur"><p class="erreur" id="nom-erreur" hidden></p></div>
       <div class="champ"><label for="joindre">Téléphone ou courriel</label><input id="joindre" autocomplete="tel" aria-describedby="joindre-erreur"><p class="erreur" id="joindre-erreur" hidden></p></div>
       <button class="bouton" type="submit">Vérifier la demande</button>
     </div>
     <output class="recap" id="recap" for="nom joindre motif"></output>
   </form>
+</section>
+
+<section class="apport" id="feuille" aria-labelledby="t-feuille">
+  <div class="remplir">
+    <h2 id="t-feuille">La feuille à apporter</h2>
+    <p>Elle réunit l’endroit touché sur la silhouette, l’heure choisie et les questions à poser. Une page A4 à imprimer ou à enregistrer en PDF ; les cases vides se remplissent au stylo.</p>
+    <noscript><p>L’impression de cette page donne la feuille vierge.</p></noscript>
+    <form class="avec-js" id="form-feuille">
+      <fieldset class="puces" data-vers="f-depuis"><legend>Depuis quand ?</legend>
+          <label><input type="radio" name="depuis" value="jours"><span>Quelques jours</span></label>
+          <label><input type="radio" name="depuis" value="semaines"><span>Quelques semaines</span></label>
+          <label><input type="radio" name="depuis" value="mois"><span>Plus de trois mois</span></label>
+      </fieldset>
+      <fieldset class="puces" data-vers="f-apres"><legend>Après quoi ?</legend>
+          <label><input type="checkbox" name="apres" value="accident"><span>Un accident</span></label>
+          <label><input type="checkbox" name="apres" value="operation"><span>Une opération</span></label>
+          <label><input type="checkbox" name="apres" value="inconnu"><span>Sans raison connue</span></label>
+      </fieldset>
+      <fieldset class="puces" data-vers="f-quand"><legend>Quand la douleur gêne</legend>
+          <label><input type="checkbox" name="quand" value="nuit"><span>La nuit</span></label>
+          <label><input type="checkbox" name="quand" value="lever"><span>Au lever</span></label>
+          <label><input type="checkbox" name="quand" value="assis"><span>Assis longtemps</span></label>
+          <label><input type="checkbox" name="quand" value="marche"><span>En marchant</span></label>
+          <label><input type="checkbox" name="quand" value="escaliers"><span>Dans les escaliers</span></label>
+          <label><input type="checkbox" name="quand" value="porter"><span>En portant</span></label>
+      </fieldset>
+      <fieldset class="questions"><legend>Questions à poser</legend>
+          <label><input type="checkbox" name="question" value="q0"><span>Qu’est-ce que l’examen a montré ?</span></label>
+          <label><input type="checkbox" name="question" value="q1"><span>Combien de séances sont prévues, et à quel rythme ?</span></label>
+          <label><input type="checkbox" name="question" value="q2"><span>Quels gestes éviter d’ici à la prochaine séance ?</span></label>
+          <label><input type="checkbox" name="question" value="q3"><span>Que faire si la douleur augmente entre deux séances ?</span></label>
+          <label><input type="checkbox" name="question" value="q4"><span>Quand reprendre le travail ou le sport ?</span></label>
+          <label><input type="checkbox" name="question" value="q5"><span>Qui informe le médecin de la suite ?</span></label>
+      </fieldset>
+      <label class="libre" for="question">Une autre question</label>
+      <input id="question" maxlength="120" autocomplete="off">
+      <button class="bouton large" id="imprimer" type="button">Imprimer la feuille</button>
+      <p class="reste">Les réponses restent dans ce navigateur. Rien n’est envoyé ni enregistré.</p>
+    </form>
+  </div>
+  <article class="a4" aria-labelledby="a4-titre">
+    <header>
+      <h3 id="a4-titre">Feuille à apporter</h3>
+      <p><b>Cabinet Équilibre</b><br>Chemin des Saules-Bleus 14, 1007 Lausanne<br>021 000 00 00</p>
+    </header>
+    <dl>
+      <div><dt>Nom</dt><dd id="f-nom"><span class="ligne"></span></dd></div>
+      <div><dt>Rendez-vous</dt><dd id="f-rdv"><span class="ligne"></span></dd></div>
+      <div><dt>Ordonnance du</dt><dd><span id="f-ordonnance"><span class="ligne"></span></span> <small id="f-delai"></small></dd></div>
+    </dl>
+    <div class="a4-douleur">
+      <figure>
+        <div class="vues">
+          <div><canvas id="f-face" class="avec-js" width="400" height="960" role="img" aria-label="Corps vu de face, zone marquée en orange"></canvas><noscript><img src="corps.webp" width="880" height="1200" alt="Corps vu de face"></noscript><p aria-hidden="true"><b>D</b>Face<b>G</b></p></div>
+          <div><canvas id="f-dos" class="avec-js" width="400" height="960" role="img" aria-label="Corps vu de dos, zone marquée en orange"></canvas><noscript><img src="corps-dos.webp" width="880" height="1200" alt="Corps vu de dos"></noscript><p aria-hidden="true"><b>G</b>Dos<b>D</b></p></div>
+        </div>
+        <figcaption>Entourer au stylo les autres endroits douloureux.</figcaption>
+      </figure>
+      <div>
+        <h4>Endroit douloureux</h4><p id="f-ou"><span class="ligne"></span></p>
+        <h4>Depuis</h4><ul class="coches" id="f-depuis"><li>Quelques jours</li><li>Quelques semaines</li><li>Plus de trois mois</li></ul>
+        <h4>Après</h4><ul class="coches" id="f-apres"><li>Un accident</li><li>Une opération</li><li>Sans raison connue</li></ul>
+        <h4>La douleur gêne</h4><ul class="coches" id="f-quand"><li>La nuit</li><li>Au lever</li><li>Assis longtemps</li><li>En marchant</li><li>Dans les escaliers</li><li>En portant</li></ul>
+        <h4 id="f-echelle">Douleur aujourd’hui, à entourer</h4>
+        <ol class="echelle" start="0" aria-labelledby="f-echelle"><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li></ol>
+        <p class="bornes"><span>Aucune</span><span>La pire imaginable</span></p>
+      </div>
+    </div>
+    <div class="a4-bas">
+      <div><h4>Questions à poser</h4><ul id="f-questions"><li><span class="ligne"></span></li><li><span class="ligne"></span></li><li><span class="ligne"></span></li></ul></div>
+      <div><h4>À prendre avec soi</h4><ul class="coches" id="f-apporter"><li>L’ordonnance du médecin</li><li>La carte d’assurance</li><li>Les radiographies, IRM et rapports déjà faits</li><li>La liste des médicaments</li></ul></div>
+    </div>
+    <div class="a4-medecin"><h4>Voir un médecin sans attendre</h4><ul id="f-medecin"><li>Oppression dans la poitrine, souffle court ou trouble soudain de la parole : appeler le 144</li></ul></div>
+    <p class="a4-pied">Document de démonstration, cabinet fictif. Informations générales, sans diagnostic.</p>
+  </article>
 </section>
 
 <section class="cabinet" id="cabinet" aria-labelledby="t-cabinet">

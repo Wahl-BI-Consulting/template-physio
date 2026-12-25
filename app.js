@@ -1,5 +1,6 @@
 import { Figure, mobilier } from "./corps.js";
 import { MOUVEMENTS } from "./poses.js";
+import { installer, agenda as fichierAgenda } from "./feuille.js";
 
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)], NB = "\u00a0";
 const calme = matchMedia("(prefers-reduced-motion: reduce)"), borne = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -69,8 +70,8 @@ function dessiner() {
   attendu = false; if (!figure) return; peindre(toile, vueCorps()); toile.classList.add("pret"); $("#attente").classList.add("passe"); tracer();
 }
 const redessiner = () => { if (!attendu) { attendu = true; requestAnimationFrame(dessiner); } };
-function projeter(p) { // même caméra que la figure, utilisable avant elle
-  const [w, h] = [plateau.clientWidth, plateau.clientHeight], a = etat.angle * Math.PI / 180, x = p[0] * Math.cos(a) + p[2] * Math.sin(a), y = p[1] - .9, z = -p[0] * Math.sin(a) + p[2] * Math.cos(a), s = Math.sin(.088), c = Math.cos(.088), prof = 6.4 - (y * s + z * c), f = 6.4 / 1.98 * (figure ? h : Math.min(h, w * 1200 / 880)) / prof; return [w / 2 + x * f, h / 2 - (y * c - z * s) * f, f];
+function projeter(p, angle = etat.angle, w = plateau.clientWidth, h = plateau.clientHeight) { // même caméra que la figure, utilisable avant elle
+  const a = angle * Math.PI / 180, x = p[0] * Math.cos(a) + p[2] * Math.sin(a), y = p[1] - .9, z = -p[0] * Math.sin(a) + p[2] * Math.cos(a), s = Math.sin(.088), c = Math.cos(.088), prof = 6.4 - (y * s + z * c), f = 6.4 / 1.98 * (figure || w === 400 && h === 960 ? h : Math.min(h, w * 1200 / 880)) / prof; return [w / 2 + x * f, h / 2 - (y * c - z * s) * f, f];
 }
 function tracer() {
   const w = plateau.clientWidth, boite = plateau.getBoundingClientRect(); let s = "";
@@ -97,6 +98,19 @@ function lire(oui) { const avant = lecture; lecture = oui; $("#lire").setAttribu
 $("#lire").addEventListener("click", () => lire(!lecture));
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(geste);
 
+/* ---------- Face et dos, sur la feuille à apporter ---------- */
+let feuilleVue = false, feuilleVieille = true;
+function peindreFeuille() {
+  if (!feuilleVieille) return; feuilleVieille = false; const l = 400, h = 960, zones = marques(etat.zone, etat.cote);
+  for (const [id, angle, image, repli] of [["#f-face", 0, "corps.webp", -32], ["#f-dos", 180, "corps-dos.webp", 156]]) {
+    const x = $(id).getContext("2d"); x.clearRect(0, 0, l, h);
+    if (figure) { if (surface.width < l) surface.width = l; if (surface.height < h) surface.height = h; figure.peindre({ angle, zones, sol: false, l, h }); x.drawImage(surface, 0, surface.height - h, l, h, 0, 0, l, h); continue; }
+    const i = new Image(), w = h * 880 / 1200; i.onload = () => { x.drawImage(i, (l - w) / 2, 0, w, h); if (/^(nuque|dos)$/.test(etat.zone) !== (repli > 90)) return; x.fillStyle = "#F39A63C8"; for (const m of zones) { const [a, b, f] = projeter(m.c, repli, l, h); x.beginPath(); x.ellipse(a, b, m.r[0] * f, m.r[1] * f, 0, 0, 7); x.fill(); } }; i.src = image;
+  }
+}
+new IntersectionObserver(([e]) => { feuilleVue = e.isIntersecting; if (feuilleVue) peindreFeuille(); }, { rootMargin: "400px" }).observe($(".a4"));
+addEventListener("beforeprint", peindreFeuille);
+
 /* ---------- Choix d'une zone ---------- */
 function choisir(id, cote, { descendre = false, angle } = {}) {
   const z = ZONES[id], change = id !== etat.zone; etat.zone = id; if (cote) etat.cote = cote; else if (change) etat.cote = "d"; etat.vise = null; alerte.textContent = "";
@@ -105,7 +119,7 @@ function choisir(id, cote, { descendre = false, angle } = {}) {
   $("#zone-medecin").replaceChildren(...z.medecin.map((m) => el("li", { texte: texte(m) })));
   $("#cote").hidden = !z.paire; for (const r of $$("[name=cote]")) { r.checked = r.value === etat.cote; r.nextElementSibling.textContent = { d: z.paire === "m" ? "Droit" : "Droite", g: "Gauche", 2: "Les deux" }[r.value]; }
   $("#vers-rdv").textContent = texte(`Choisir une heure pour ${precis()}`); $("#motif").value = id; aideMotif(true);
-  if (change) lire(false); dessinerGeste(.42); tournerVers(angle ?? (z.paire && etat.cote === "g" ? -z.vue : z.paire && etat.cote === "2" ? z.vue / 3 : z.vue)); if (!figure) tracer();
+  majFeuille(true); if (change) lire(false); dessinerGeste(.42); tournerVers(angle ?? (z.paire && etat.cote === "g" ? -z.vue : z.paire && etat.cote === "2" ? z.vue / 3 : z.vue)); if (!figure) tracer();
   if (descendre && matchMedia("(max-width:760px)").matches) $("#zone").scrollIntoView({ behavior: calme.matches ? "auto" : "smooth", block: "start" });
 }
 for (const [id, z] of Object.entries(ZONES)) { const b = el("button", { type: "button", "data-zone": id, class: z.ecran[0], style: `--y:${z.ecran[1]}%`, "aria-pressed": id === etat.zone, texte: z.nom }); b.addEventListener("click", () => choisir(id, null, { descendre: true })); b.addEventListener("pointerenter", () => { if (id !== etat.zone) { etat.vise = [id, etat.angle > 0 ? "g" : "d"]; redessiner(); } }); b.addEventListener("pointerleave", () => { etat.vise = null; redessiner(); }); $("#zones").append(b); }
@@ -125,7 +139,7 @@ addEventListener("pointerup", (e) => { const p0 = prise; prise = null; toile.cla
 addEventListener("pointercancel", () => { prise = null; toile.classList.remove("tourne"); });
 toile.addEventListener("pointerleave", () => { if (etat.vise) { etat.vise = null; redessiner(); } });
 
-function naitre(maille) { try { surface = document.createElement("canvas"); surface.width = 4; surface.height = 4; figure = new Figure(surface, maille); } catch { return sansVolume(); } surface.addEventListener("webglcontextlost", () => { figure = null; toile.classList.remove("pret"); $("#attente").classList.remove("passe"); }); dessiner(); dessinerGeste(.42); poserAngle(etat.angle); }
+function naitre(maille) { try { surface = document.createElement("canvas"); surface.width = 4; surface.height = 4; figure = new Figure(surface, maille); } catch { return sansVolume(); } surface.addEventListener("webglcontextlost", () => { figure = null; toile.classList.remove("pret"); $("#attente").classList.remove("passe"); }); dessiner(); dessinerGeste(.42); poserAngle(etat.angle); majFeuille(true); }
 function sansVolume() { document.documentElement.classList.add("sans-volume"); geste.hidden = $("#lire").hidden = $(".tourner").hidden = true; }
 { const finesse = innerWidth < 760 ? .0082 : .0068; let fait = false; const local = () => { if (!fait) { fait = true; import("./corps.js").then((m) => naitre(m.sculpter(finesse))); } };
   if (!document.createElement("canvas").getContext("webgl2")) sansVolume(); else try { const w = new Worker("corps.js", { type: "module" }); w.onmessage = ({ data }) => { fait = true; w.terminate(); naitre(data); }; w.onerror = local; w.postMessage(finesse); } catch { local(); } }
@@ -147,7 +161,7 @@ function occupe(d) { const [o, f] = HEURES[d.getDay()], l = []; let g = +cle(d).
 const libres = (d, duree) => { const [o, f] = HEURES[d.getDay()], pris = occupe(d), l = []; for (let t = o; t + duree <= f + 1e-9; t += duree) if (!pris.some((p) => p < t + duree - 1e-9 && p + .75 > t + 1e-9)) l.push(t); return l; };
 
 /* ---------- Agenda ---------- */
-const agenda = $("#agenda"), onglets = $("#onglets"); let choix = null, limite = null, actif = 0;
+const agenda = $("#agenda"), onglets = $("#onglets"); let choix = null, limite = null, ordonnance = null, actif = 0;
 const duree = () => +$("[name=type]:checked").value / 60;
 function agencer() {
   const d = duree(), garde = choix && libres(JOURS[choix.j], d).includes(choix.t) ? choix : null; choix = garde;
@@ -162,12 +176,12 @@ function agencer() {
   const apres = d === 1 && limite && JOURS.some((x) => cle(x) > cle(limite));
   $("#legende").replaceChildren(...(apres ? [texte(`Heures à fond violet : après le ${dit(limite, { day: "numeric", month: "long" })}, délai de l'ordonnance pour la première séance. `)] : []), el("span", { class: "bureau", texte: texte("Les plages vides sont occupées, à titre d'exemple.") }));
 }
-agenda.addEventListener("change", (e) => { const [j, t] = e.target.value.split("/").map(Number); choix = { j, t }; $("#creneau-erreur").hidden = true; $("#recap").replaceChildren(); });
+agenda.addEventListener("change", (e) => { const [j, t] = e.target.value.split("/").map(Number); choix = { j, t }; $("#creneau-erreur").hidden = true; $("#recap").replaceChildren(); majFeuille(); });
 agenda.addEventListener("keydown", (e) => { // gauche et droite changent de jour, haut et bas d'heure
   if (!/^Arrow(Left|Right)$/.test(e.key) || e.target.name !== "creneau" || matchMedia("(max-width:960px)").matches) return; e.preventDefault(); const [j, t] = e.target.value.split("/").map(Number), s = e.key === "ArrowRight" ? 1 : -1;
   for (let k = j + s; k >= 0 && k < JOURS.length; k += s) { const l = libres(JOURS[k], duree()); if (!l.length) continue; const v = l.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a), i = $(`[value="${k}/${v}"]`, agenda); i.focus(); i.click(); return; }
 });
-$(".type").addEventListener("change", () => { const avant = choix; agencer(); $("#recap").replaceChildren(); if (avant && !choix) montrer("creneau", "Cette heure n'est pas libre pour cette durée. Choisir une autre heure."); });
+$(".type").addEventListener("change", () => { const avant = choix; agencer(); $("#recap").replaceChildren(); majFeuille(); if (avant && !choix) montrer("creneau", "Cette heure n'est pas libre pour cette durée. Choisir une autre heure."); });
 
 /* Motif repris de la silhouette */
 const motif = $("#motif"); motif.append(...Object.entries(ZONES).map(([id, z]) => el("option", { value: id, texte: z.nom })), el("option", { value: "operation", texte: "Suites d’une opération" }), el("option", { value: "autre", texte: "Autre motif" })); let repris = false;
@@ -177,19 +191,30 @@ motif.addEventListener("change", () => { aideMotif(motif.value === etat.zone); $
 /* ---------- Ordonnance ---------- */
 const datee = $("#datee"); datee.max = cle(auj); datee.min = cle(jourPlus(auj, -365));
 function delai() {
-  const v = datee.value, out = $("#delai"), err = $("#datee-erreur"); const [a, m, j] = v.split("-").map(Number), d = v && new Date(a, m - 1, j), futur = d && cle(d) > cle(auj); limite = null;
+  const v = datee.value, out = $("#delai"), err = $("#datee-erreur"); const [a, m, j] = v.split("-").map(Number), d = v && new Date(a, m - 1, j), futur = d && cle(d) > cle(auj); limite = ordonnance = null;
   err.hidden = !futur; err.textContent = futur ? texte("Cette date est à venir. Indiquer celle qui figure sur l'ordonnance.") : ""; datee.toggleAttribute("aria-invalid", !!futur); if (futur) datee.setAttribute("aria-invalid", "true");
   if (!d || futur || a < 2000) out.textContent = texte("La première séance a lieu au plus tard 35 jours après la date de l'ordonnance.");
-  else { const f = jourPlus(d, 35), reste = Math.round((Date.UTC(f.getFullYear(), f.getMonth(), f.getDate()) - Date.UTC(auj.getFullYear(), auj.getMonth(), auj.getDate())) / 864e5); limite = f;
+  else { const f = jourPlus(d, 35), reste = Math.round((Date.UTC(f.getFullYear(), f.getMonth(), f.getDate()) - Date.UTC(auj.getFullYear(), auj.getMonth(), auj.getDate())) / 864e5); limite = f; ordonnance = { date: d, fin: f, reste };
     out.replaceChildren(...(reste < 0 ? [texte("Le délai s'est terminé le "), el("b", { texte: longue(f) }), texte(". Il faut demander une nouvelle ordonnance au médecin.")] : ["Première séance au plus tard ", el("b", { texte: longue(f) }), texte(reste === 0 ? ", c'est-à-dire aujourd'hui. " : `, dans ${reste} jour${reste > 1 ? "s" : ""}. `), cle(JOURS[0]) > cle(f) ? texte("Aucun jour ouvert d'ici là : appeler le cabinet ou le médecin.") : el("a", { href: "#rendez-vous", texte: "Choisir une heure" })])); if (reste < 0) limite = null; }
-  agencer();
+  agencer(); majFeuille();
 }
 datee.addEventListener("change", delai);
 
+/* ---------- Feuille à apporter ---------- */
+const rendezVous = () => choix && { jour: JOURS[choix.j], debut: choix.t, fin: choix.t + duree() }, sansArticle = () => precis().replace(/^(la |le |les |l['’])/, "");
+const remplir = installer(() => ({ ou: sansArticle(), zone: etat.zone, medecin: ZONES[etat.zone].medecin.map(texte), nom: $("#nom").value.trim(), rdv: rendezVous(), ordonnance }), (d) => dit(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(",", "").replace(/\b1\b/, "1er"), heure);
+function majFeuille(dessin) { if (dessin) feuilleVieille = true; remplir(); if (feuilleVue) peindreFeuille(); }
+
 /* ---------- Demande ---------- */
 function montrer(id, m) { const p = $(`#${id}-erreur`), c = $(`#${id}`); p.textContent = m ? texte(m) : ""; p.hidden = !m; if (c) m ? c.setAttribute("aria-invalid", "true") : c.removeAttribute("aria-invalid"); return !m; }
+let adresse = null; // un seul fichier d'agenda gardé en mémoire
+function emporter(d) {
+  if (adresse) URL.revokeObjectURL(adresse); // le motif n'y figure pas : un agenda se partage souvent
+  adresse = URL.createObjectURL(new Blob([fichierAgenda(rendezVous(), d === 1 ? "Physiothérapie, première séance" : "Physiothérapie, séance de suivi", "À apporter : ordonnance, carte d’assurance, radiographies et rapports.\nTéléphone : 021 000 00 00\nDémonstration : le cabinet est fictif, ce rendez-vous n’est pas réservé.")], { type: "text/calendar;charset=utf-8" }));
+  return el("p", { class: "emporter" }, el("a", { class: "bouton", href: adresse, download: "rendez-vous-physiotherapie.ics", texte: "Ajouter à l’agenda" }), el("a", { href: "#feuille", texte: "Préparer la feuille à apporter" }));
+}
 const joignable = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || /^(\+|00)?[\d\s().\/-]{9,20}$/.test(v) && v.replace(/\D/g, "").length >= 9;
-for (const id of ["nom", "joindre"]) $("#" + id).addEventListener("input", () => { montrer(id, ""); $("#recap").replaceChildren(); });
+for (const id of ["nom", "joindre"]) $("#" + id).addEventListener("input", () => { montrer(id, ""); $("#recap").replaceChildren(); majFeuille(); });
 $("#form-rdv").addEventListener("submit", (e) => {
   e.preventDefault(); const nom = $("#nom").value.trim(), joindre = $("#joindre").value.trim();
   const ok = [montrer("creneau", choix ? "" : "Choisir une heure dans l'agenda."), montrer("nom", nom.length > 1 ? "" : "Indiquer un nom."), montrer("joindre", joignable(joindre) ? "" : "Indiquer un numéro complet ou une adresse, par exemple nom@domaine.ch.")];
@@ -197,7 +222,7 @@ $("#form-rdv").addEventListener("submit", (e) => {
   const d = duree(), x = JOURS[choix.j], fin = choix.t + d, sujet = repris ? precis().replace(/^(la|le) /, "") : motif.selectedOptions[0].textContent.toLowerCase(), lignes = [`${d === 1 ? "Première séance, 60 minutes" : "Suivi, 45 minutes"}. Motif : ${sujet.replace(/^l['’]/, "")}.`, `${nom}, à joindre au ${joindre}.`.replace(/au (?=\S+@)/, "à ")];
   if (limite) lignes.push(cle(x) > cle(limite) && d === 1 ? `Attention, cette date dépasse le délai de l'ordonnance, fixé au ${longue(limite)}.` : `Ordonnance à apporter, valable pour commencer jusqu'au ${longue(limite)}.`);
   lignes.push("Démonstration : rien n'est envoyé."); const de = `${longue(x)}, de ${heure(choix.t)} à ${heure(fin)}`;
-  $("#recap").replaceChildren(el("div", {}, el("h3", { texte: de[0].toUpperCase() + de.slice(1) }), ...lignes.map((t) => el("p", { texte: texte(t) })))); $("#recap").scrollIntoView({ behavior: calme.matches ? "auto" : "smooth", block: "nearest" });
+  $("#recap").replaceChildren(el("div", {}, el("h3", { texte: de[0].toUpperCase() + de.slice(1) }), ...lignes.map((t) => el("p", { texte: texte(t) })), emporter(d))); $("#recap").scrollIntoView({ behavior: calme.matches ? "auto" : "smooth", block: "nearest" });
 });
 
 /* ---------- Horaires du jour, menu ---------- */
