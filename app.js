@@ -121,7 +121,7 @@ function choisir(id, cote, { descendre = false, angle } = {}) {
   $("#zone-nom").textContent = z.nom; $("#zone-motifs").textContent = texte(z.motifs); $("#zone-seance").textContent = texte(z.seance); $("#geste-nom").textContent = texte(`Geste de l'examen : ${z.geste[0].toLowerCase()}`); $("#geste-texte").textContent = texte(z.geste[1] + " Ce geste se fait au cabinet."); geste.setAttribute("aria-label", z.geste[2]);
   $("#zone-medecin").replaceChildren(...z.medecin.map((m) => el("li", { texte: texte(m) })));
   $("#cote").hidden = !z.paire; for (const r of $$("[name=cote]")) { r.checked = r.value === etat.cote; r.nextElementSibling.textContent = { d: z.paire === "m" ? "Droit" : "Droite", g: "Gauche", 2: "Les deux" }[r.value]; }
-  $("#vers-rdv").textContent = texte(`Choisir une heure pour ${precis()}`); $("#motif").value = id; aideMotif(true);
+  $("#vers-rdv").textContent = texte(`Choisir une heure pour ${precis()}`); $("#motif").value = id; aideMotif(true); $("#recap").replaceChildren();
   majFeuille(true); if (change) lire(false); dessinerGeste(.42); tournerVers(angle ?? (z.paire && etat.cote === "g" ? -z.vue : z.paire && etat.cote === "2" ? z.vue / 3 : z.vue)); if (!figure) tracer();
   if (descendre && matchMedia("(max-width:760px)").matches) $("#zone").scrollIntoView({ behavior: calme.matches ? "auto" : "smooth", block: "start" });
 }
@@ -201,7 +201,7 @@ motif.addEventListener("change", () => { if (ZONES[motif.value] && motif.value !
 /* ---------- Ordonnance ---------- */
 const datee = $("#datee"); datee.max = cle(auj); datee.min = cle(jourPlus(auj, -365));
 function delai() {
-  const v = datee.value, out = $("#delai"), err = $("#datee-erreur"); const [a, m, j] = v.split("-").map(Number), d = v && new Date(a, m - 1, j), futur = d && cle(d) > cle(auj); limite = ordonnance = null;
+  const v = datee.value, out = $("#delai"), err = $("#datee-erreur"); const [a, m, j] = v.split("-").map(Number), d = v && new Date(a, m - 1, j), futur = d && cle(d) > cle(auj); limite = ordonnance = null; $("#recap").replaceChildren();
   err.hidden = !futur; err.textContent = futur ? texte("Cette date est à venir. Indiquer celle qui figure sur l'ordonnance.") : ""; datee.toggleAttribute("aria-invalid", !!futur); if (futur) datee.setAttribute("aria-invalid", "true");
   if (!d || futur || a < 2000) out.textContent = texte("La première séance a lieu au plus tard 35 jours après la date de l'ordonnance.");
   else { const f = jourPlus(d, 35), reste = Math.round((Date.UTC(f.getFullYear(), f.getMonth(), f.getDate()) - Date.UTC(auj.getFullYear(), auj.getMonth(), auj.getDate())) / 864e5); limite = f; ordonnance = { date: d, fin: f, reste };
