@@ -195,8 +195,8 @@ $(".type").addEventListener("change", () => { const avant = choix; agencer(); $(
 
 /* Motif repris de la silhouette */
 const motif = $("#motif"); motif.append(...Object.entries(ZONES).map(([id, z]) => el("option", { value: id, texte: z.nom })), el("option", { value: "operation", texte: "Suites d’une opération" }), el("option", { value: "autre", texte: "Autre motif" })); let repris = false;
-function aideMotif(oui) { repris = oui; $("#motif-aide").textContent = oui ? texte(`Repris de la silhouette : ${precis()}.`) : ""; }
-motif.addEventListener("change", () => { aideMotif(motif.value === etat.zone); $("#recap").replaceChildren(); });
+function aideMotif(oui) { repris = oui; $("#motif-aide").textContent = oui ? texte(`Comme sur la silhouette : ${precis()}.`) : ""; }
+motif.addEventListener("change", () => { if (ZONES[motif.value] && motif.value !== etat.zone) choisir(motif.value); else aideMotif(motif.value === etat.zone); $("#recap").replaceChildren(); }); // la silhouette et la feuille suivent
 
 /* ---------- Ordonnance ---------- */
 const datee = $("#datee"); datee.max = cle(auj); datee.min = cle(jourPlus(auj, -365));
