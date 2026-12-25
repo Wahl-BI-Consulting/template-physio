@@ -75,7 +75,10 @@ function projeter(p, angle = etat.angle, w = plateau.clientWidth, h = plateau.cl
 }
 function tracer() {
   const w = plateau.clientWidth, boite = plateau.getBoundingClientRect(); let s = "";
-  if (!figure) for (const m of marques(etat.zone, etat.cote)) { const [x, y, f] = projeter(m.c); s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(m.r[0] * f).toFixed(1)}" ry="${(m.r[1] * f).toFixed(1)}"/>`; }
+  if (!figure) { // sans volume, la marque se pose sur l'image, découpée au bord de la peau
+    s = `<mask id="peau" style="mask-type:alpha"><image href="${$("#attente").getAttribute("src")}" width="${w}" height="${plateau.clientHeight}"/></mask><g mask="url(#peau)">`;
+    for (const m of marques(etat.zone, etat.cote)) { const [x, y, f] = projeter(m.c); s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(m.r[0] * f).toFixed(1)}" ry="${(m.r[1] * f).toFixed(1)}"/>`; } s += "</g>";
+  }
   for (const b of $$("#zones button")) {
     const id = b.dataset.zone, z = ZONES[id], gauche = z.ecran[0] === "g", choisi = id === etat.zone, pts = (z.paire ? marques(id, choisi ? etat.cote : "2") : marques(id)).map((m) => projeter(m.c)).sort((p, q) => gauche ? p[0] - q[0] : q[0] - p[0]), p = pts[0], r = b.getBoundingClientRect(), x = gauche ? r.right - boite.left + 2 : r.left - boite.left - 2, y = r.top + r.height / 2 - boite.top;
     if (gauche ? p[0] < x + 6 : p[0] > x - 6) continue; const k = gauche ? Math.min(x + 22, p[0]) : Math.max(x - 22, p[0]);
@@ -105,7 +108,7 @@ function peindreFeuille() {
   for (const [id, angle, image, repli] of [["#f-face", 0, "corps.webp", -32], ["#f-dos", 180, "corps-dos.webp", 156]]) {
     const x = $(id).getContext("2d"); x.clearRect(0, 0, l, h);
     if (figure) { if (surface.width < l) surface.width = l; if (surface.height < h) surface.height = h; figure.peindre({ angle, zones, sol: false, l, h }); x.drawImage(surface, 0, surface.height - h, l, h, 0, 0, l, h); continue; }
-    const i = new Image(), w = h * 880 / 1200; i.onload = () => { x.drawImage(i, (l - w) / 2, 0, w, h); if (/^(nuque|dos)$/.test(etat.zone) !== (repli > 90)) return; x.fillStyle = "#F39A63C8"; for (const m of zones) { const [a, b, f] = projeter(m.c, repli, l, h); x.beginPath(); x.ellipse(a, b, m.r[0] * f, m.r[1] * f, 0, 0, 7); x.fill(); } }; i.src = image;
+    const i = new Image(), w = h * 880 / 1200; i.onload = () => { x.drawImage(i, (l - w) / 2, 0, w, h); if (/^(nuque|dos)$/.test(etat.zone) !== (repli > 90)) return; x.fillStyle = "#F39A63C8"; x.globalCompositeOperation = "source-atop"; for (const m of zones) { const [a, b, f] = projeter(m.c, repli, l, h); x.beginPath(); x.ellipse(a, b, m.r[0] * f, m.r[1] * f, 0, 0, 7); x.fill(); } x.globalCompositeOperation = "source-over"; }; i.src = image;
   }
 }
 new IntersectionObserver(([e]) => { feuilleVue = e.isIntersecting; if (feuilleVue) peindreFeuille(); }, { rootMargin: "400px" }).observe($(".a4"));
